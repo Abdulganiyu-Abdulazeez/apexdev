@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="recovaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04202c"/>
+      <stop offset="100%" stop-color="#083344"/>
+    </linearGradient>
+    <linearGradient id="tealGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- App Background -->
+  <rect width="1200" height="675" fill="url(#recovaBg)" rx="16"/>
+  
+  <!-- Browser Navigation Bar -->
+  <rect width="1200" height="50" fill="#03161f" rx="16 16 0 0"/>
+  <circle cx="30" cy="25" r="6" fill="#ef4444"/>
+  <circle cx="50" cy="25" r="6" fill="#f59e0b"/>
+  <circle cx="70" cy="25" r="6" fill="#10b981"/>
+  <rect x="120" y="12" width="400" height="26" rx="6" fill="#083344"/>
+  <text x="140" y="29" fill="#67e8f9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">recovahq.com/dashboard/patient-telemetry</text>
+  
+  <!-- Sidebar -->
+  <rect x="0" y="50" width="220" height="625" fill="#021822"/>
+  <text x="30" y="100" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="bold">RECOVA HEALTH</text>
+  <rect x="20" y="130" width="180" height="38" rx="8" fill="#083344"/>
+  <text x="40" y="154" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold">● Overview Monitor</text>
+  <text x="40" y="200" fill="#94a3b8" font-family="sans-serif" font-size="13">Patients Directory</text>
+  <text x="40" y="240" fill="#94a3b8" font-family="sans-serif" font-size="13">Daily Check-Ins</text>
+  <text x="40" y="280" fill="#94a3b8" font-family="sans-serif" font-size="13">Counselor Alerts</text>
+  <text x="40" y="320" fill="#94a3b8" font-family="sans-serif" font-size="13">Facility Analytics</text>
+  
+  <!-- Top Stat Cards -->
+  <rect x="250" y="80" width="210" height="110" rx="12" fill="#083344" stroke="#0e7490" stroke-width="1"/>
+  <text x="270" y="110" fill="#94a3b8" font-family="sans-serif" font-size="12">ACTIVE PATIENTS</text>
+  <text x="270" y="150" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">142</text>
+  <text x="270" y="175" fill="#34d399" font-family="sans-serif" font-size="11">↑ 100% On-Track Today</text>
+
+  <rect x="480" y="80" width="210" height="110" rx="12" fill="#083344" stroke="#0e7490" stroke-width="1"/>
+  <text x="500" y="110" fill="#94a3b8" font-family="sans-serif" font-size="12">CHECK-IN COMPLETION</text>
+  <text x="500" y="150" fill="#38bdf8" font-family="sans-serif" font-size="28" font-weight="bold">94.8%</text>
+  <text x="500" y="175" fill="#94a3b8" font-family="sans-serif" font-size="11">Avg response &lt; 45s</text>
+
+  <rect x="710" y="80" width="210" height="110" rx="12" fill="#083344" stroke="#0e7490" stroke-width="1"/>
+  <text x="730" y="110" fill="#94a3b8" font-family="sans-serif" font-size="12">CARE TEAMS</text>
+  <text x="730" y="150" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">18</text>
+  <text x="730" y="175" fill="#38bdf8" font-family="sans-serif" font-size="11">4 Facilities Connected</text>
+
+  <rect x="940" y="80" width="230" height="110" rx="12" fill="#083344" stroke="#0e7490" stroke-width="1"/>
+  <text x="960" y="110" fill="#94a3b8" font-family="sans-serif" font-size="12">EMERGENCY SOS</text>
+  <text x="960" y="150" fill="#34d399" font-family="sans-serif" font-size="28" font-weight="bold">0 Active</text>
+  <text x="960" y="175" fill="#34d399" font-family="sans-serif" font-size="11">All Patients Stable</text>
+
+  <!-- Main Chart Card -->
+  <rect x="250" y="215" width="550" height="430" rx="14" fill="#05202c" stroke="#0e7490" stroke-width="1"/>
+  <text x="280" y="255" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold">Weekly Patient Wellness &amp; Sentiment Stream</text>
+  <text x="280" y="275" fill="#94a3b8" font-family="sans-serif" font-size="12">Continuous real-time recovery milestone telemetry</text>
+  
+  <!-- Sparkline Graph -->
+  <path d="M 280 480 Q 360 400 440 430 T 600 340 T 760 310" fill="none" stroke="url(#tealGlow)" stroke-width="4"/>
+  <circle cx="760" cy="310" r="6" fill="#34d399"/>
+  <text x="710" y="295" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="bold">Optimal 94%</text>
+  
+  <!-- Right Patient Check-in Feed -->
+  <rect x="820" y="215" width="350" height="430" rx="14" fill="#05202c" stroke="#0e7490" stroke-width="1"/>
+  <text x="845" y="255" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold">Live Check-in Queue</text>
+  
+  <rect x="845" y="280" width="300" height="70" rx="8" fill="#083344"/>
+  <text x="865" y="308" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Patient #1042 — Day 45</text>
+  <text x="865" y="330" fill="#34d399" font-family="sans-serif" font-size="11">Sentiment: Stable | Checked in 2m ago</text>
+
+  <rect x="845" y="365" width="300" height="70" rx="8" fill="#083344"/>
+  <text x="865" y="393" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Patient #0981 — Day 18</text>
+  <text x="865" y="415" fill="#34d399" font-family="sans-serif" font-size="11">Sentiment: Positive | Checked in 14m ago</text>
+
+  <rect x="845" y="450" width="300" height="70" rx="8" fill="#083344"/>
+  <text x="865" y="478" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Patient #1120 — Day 92</text>
+  <text x="865" y="500" fill="#38bdf8" font-family="sans-serif" font-size="11">Counselor Session Completed</text>
+</svg>

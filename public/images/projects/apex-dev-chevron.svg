@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 93" width="70" height="93" fill="none">
+  <defs>
+    <linearGradient id="chevronTopGrad" x1="15" y1="18" x2="60" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B7280" />
+      <stop offset="50%" stop-color="#4B5563" />
+      <stop offset="100%" stop-color="#374151" />
+    </linearGradient>
+    <linearGradient id="chevronBtmGrad" x1="14" y1="78" x2="60" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C8FF" />
+      <stop offset="60%" stop-color="#28D8FF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <filter id="chevronGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Top Arm (Charcoal / Slate) -->
+  <polygon points="15,18 60,48 34,48 15,34" fill="url(#chevronTopGrad)" />
+  <!-- Bottom Arm (Electric Cyan) -->
+  <polygon points="14,62 34,48 60,48 14,78" fill="url(#chevronBtmGrad)" filter="url(#chevronGlow)" />
+  <!-- Inner Crease line -->
+  <line x1="34" y1="48" x2="60" y2="48" stroke="#0F172A" stroke-opacity="0.5" stroke-width="0.75" />
+</svg>
