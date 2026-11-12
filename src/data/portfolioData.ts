@@ -19,7 +19,7 @@ export const personalBio: PersonalBio = {
   email: 'abdulganiyuabdulazeez20@gmail.com',
   phone: '+2347010233344',
   github: 'https://github.com/Abdulganiyu-Abdulazeez',
-  linkedin: 'https://linkedin.com/in/abdulganiyu-abdulazeez',
+  linkedin: 'https://linkedin.com/in/apexdev20',
   twitter: 'https://x.com/Apexdev20',
   instagram: 'https://instagram.com/Apexdev20',
   substack: 'https://apexdev20.substack.com',
@@ -406,7 +406,7 @@ export const showcaseProjects: ProjectItem[] = [
     title: 'Trendora Stores E-Commerce',
     subtitle: 'Modern Online Storefront with Dynamic Cart State',
     genre: 'E-Commerce Storefront',
-    actionLabel: 'View Repository →',
+    actionLabel: 'Visit Website →',
     category: 'LIVE',
     projectType: 'LIVE',
     engine: 'NEXT.JS / TAILWIND CSS / ZUSTAND',
@@ -416,7 +416,7 @@ export const showcaseProjects: ProjectItem[] = [
     logoUrl: '/images/projects/trendora-white-logo.png',
     screenshots: ['/images/projects/trendora-stores.png'],
     summary:
-      'Built Trendora Stores for Agunwami Enterprise, delivering a responsive e-commerce storefront with fast product filtering, persistent cart state, and a streamlined checkout flow.',
+      'Built Trendora Stores (trendora-stores.vercel.app) for Agunwami Enterprise, delivering a responsive e-commerce storefront with fast product filtering, persistent cart state, and a streamlined checkout flow.',
     challenge:
       'Maintaining instant sub-50ms product filtering and persistent cart state without layout shift.',
     myRole:
@@ -446,9 +446,9 @@ export const showcaseProjects: ProjectItem[] = [
       { label: 'FILTER SPEED', value: '< 20ms', change: 'INSTANT' },
       { label: 'CHECKOUT', value: '2 STEPS', change: 'STREAMLINED' },
     ],
-    tags: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Zustand'],
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Zustand', 'Vercel'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    liveUrl: 'https://trendora-stores.vercel.app/',
     architectureSnippet: {
       filename: 'store/cart.ts',
       language: 'typescript',
@@ -1077,7 +1077,7 @@ export const experienceList: ExperienceItem[] = [
     ],
     achievements: [
       'AEHub (aehub-eafa6.web.app): Community and career platform enabling users to learn in-demand skills, gain career insights, and discover job opportunities.',
-      'Trendora Stores: Modern e-commerce platform delivering a streamlined retail experience with dynamic shopping cart and sub-50ms filtering.',
+      'Trendora Stores (trendora-stores.vercel.app): Modern e-commerce platform delivering a streamlined retail experience with dynamic shopping cart and sub-50ms filtering.',
       'AE Centralized Workspace: Digital workspace powering internal operations, collaboration, and client management.',
     ],
     link: 'https://aehub-eafa6.web.app/',

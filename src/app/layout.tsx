@@ -3,6 +3,7 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://apexdev-nine.vercel.app'),
   title: 'Apexdev // Full-Stack Developer',
   description:
     'Full-Stack Developer. Building fast, responsive web applications, interactive 3D WebGL interfaces with Three.js, and reliable backends.',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     description:
       'High-performance web applications, interactive 3D WebGL experiences, and scalable system architectures.',
     type: 'website',
-    url: 'https://my-portfolio-react-henna.vercel.app/',
+    url: 'https://apexdev-nine.vercel.app',
   },
   twitter: {
     card: 'summary_large_image',
