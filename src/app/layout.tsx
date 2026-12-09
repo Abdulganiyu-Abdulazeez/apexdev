@@ -1,65 +1,56 @@
 import type { Metadata, Viewport } from 'next';
-import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { Bricolage_Grotesque, Newsreader } from 'next/font/google';
+import World from '@/components/site/World';
+import Cursor from '@/components/site/Cursor';
+import Nav from '@/components/site/Nav';
+import Footer from '@/components/site/Footer';
+import { site } from '@/data/work';
 import './globals.css';
 
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  axes: ['wdth', 'opsz'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const text = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-text',
+  display: 'swap',
+});
+
+const name = site.fullName.join(' ');
+const description =
+  'Frontend and full-stack engineer in Lagos. Case studies of Plugr, Recova, PEDA, Trendora and Orbit, each with its own interactive WebGL world.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://apexdev-nine.vercel.app'),
-  title: 'Apexdev // Full-Stack Developer',
-  description:
-    'Full-Stack Developer. Building fast, responsive web applications, interactive 3D WebGL interfaces with Three.js, and reliable backends.',
-  keywords: [
-    'Apexdev',
-    'Full-Stack Developer',
-    'Full Stack Developer',
-    'Three.js',
-    'Next.js 15',
-    'React 19',
-    'TypeScript',
-    'Tailwind CSS',
-    'Node.js',
-    'PostgreSQL',
-  ],
-  authors: [{ name: 'Apexdev' }],
-  icons: {
-    icon: '/images/apex-dev-chevron.svg',
-    shortcut: '/images/apex-dev-chevron.svg',
-    apple: '/images/apex-dev-chevron.svg',
-  },
-  openGraph: {
-    title: 'Apexdev // Full-Stack Developer Portfolio',
-    description:
-      'High-performance web applications, interactive 3D WebGL experiences, and scalable system architectures.',
-    type: 'website',
-    url: 'https://apexdev-nine.vercel.app',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Apexdev // Full-Stack Developer Portfolio',
-    description:
-      'High-performance web applications and interactive 3D WebGL interfaces.',
-    creator: '@Apexdev20',
-  },
+  metadataBase: new URL(site.url),
+  title: { default: `${name}, frontend engineer`, template: `%s | ${name}` },
+  description,
+  authors: [{ name }],
+  icons: { icon: '/images/apex-dev-chevron.svg' },
+  openGraph: { title: `${name}, frontend engineer`, description, type: 'website', url: site.url },
+  twitter: { card: 'summary_large_image', title: `${name}, frontend engineer`, description, creator: '@Apexdev20' },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-  ],
+  themeColor: '#0D1719',
+  colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 antialiased min-h-screen selection:bg-indigo-500 selection:text-white transition-colors duration-300">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
+      <body>
+        <World />
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <Cursor />
       </body>
     </html>
   );
