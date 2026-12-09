@@ -1,13 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ['three'],
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
+    // All images are local, so no remote hosts are allowed through the optimizer.
+    formats: ['image/avif', 'image/webp'],
   },
 };
 
