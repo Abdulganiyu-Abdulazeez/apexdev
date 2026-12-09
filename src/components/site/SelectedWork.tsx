@@ -1,0 +1,82 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import SceneZone from './SceneZone';
+import Hint from './Hint';
+import { flagship, getProject, hostOf, isInDevelopment, liveSite, screenshotsOf } from '@/data/work';
+
+export default function SelectedWork() {
+  return (
+    <div id="work">
+      <SceneZone scene="quiet" className="gutter section-head">
+        <h2 className="section-title">Selected work</h2>
+        <p className="section-lede">
+          Five products, each with a world built from what it does. Scroll slowly; the background changes with them.
+        </p>
+      </SceneZone>
+
+      {flagship.map((f, index) => {
+        const p = getProject(f.slug);
+        if (!p) return null;
+        const shot = screenshotsOf(p)[0];
+        const live = liveSite(p);
+        return (
+          <SceneZone key={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
+            <article
+              className="work-grid"
+              style={{ ['--accent' as string]: p.accentColor ?? '#ECE8DF' }}
+              aria-labelledby={`work-${f.slug}`}
+            >
+              <div className="work-copy">
+                <h3 id={`work-${f.slug}`} className="work-name">
+                  {f.name}
+                </h3>
+                <p className="work-pitch">{f.pitch}</p>
+                <dl className="facts">
+                  <dt>Role</dt>
+                  <dd>{f.role}</dd>
+                  <dt>Stack</dt>
+                  <dd>{p.tags.join(', ')}</dd>
+                  {isInDevelopment(p) && (
+                    <>
+                      <dt>Status</dt>
+                      <dd>In development</dd>
+                    </>
+                  )}
+                </dl>
+                <div className="work-actions">
+                  <Link href={`/projects/${p.slug}`} className="button" data-cursor="Read">
+                    Read the case study
+                  </Link>
+                  {live && (
+                    <a href={live} target="_blank" rel="noreferrer" className="link-quiet">
+                      {hostOf(live)}
+                    </a>
+                  )}
+                </div>
+                <Hint fine={f.hint} touch={f.touchHint} className="work-hint" />
+              </div>
+
+              {shot && (
+                <Link
+                  href={`/projects/${p.slug}`}
+                  className="work-shot"
+                  data-cursor="Open"
+                  aria-label={`${f.name} case study`}
+                  tabIndex={-1}
+                >
+                  <Image
+                    src={shot}
+                    alt={`${f.name} home page`}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, 92vw"
+                    priority={index === 0}
+                  />
+                </Link>
+              )}
+            </article>
+          </SceneZone>
+        );
+      })}
+    </div>
+  );
+}
