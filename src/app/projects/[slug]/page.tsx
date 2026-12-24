@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
       <SetScene scene={scene} accent={accent} />
 
       <header className="case-head gutter">
-        <MorphLink href="/#work" className="link-quiet case-back">
+        <MorphLink href={`/#${flagship ? slug : 'more'}`} className="link-quiet case-back">
           All work
         </MorphLink>
         <h1 className="case-title" data-morph-target>{flagship?.name ?? project.title}</h1>
