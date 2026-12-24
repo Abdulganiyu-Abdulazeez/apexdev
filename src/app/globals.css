@@ -429,7 +429,7 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem 3rem;
-  margin-top: 2.75rem;
+  margin-top: clamp(1.4rem, 4svh, 2.75rem);
 }
 .hero-actions {
   display: flex;
