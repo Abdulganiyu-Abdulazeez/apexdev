@@ -25,7 +25,7 @@ export default function ProjectDock({ items }: { items: Array<{ slug: string; na
         {items.map((i) => (
           <Link
             key={i.slug}
-            href={`#${i.slug}`}
+            href={`/#${i.slug}`}
             data-glide={i.slug}
             data-color={i.color}
             aria-current={active === i.slug ? 'true' : undefined}
