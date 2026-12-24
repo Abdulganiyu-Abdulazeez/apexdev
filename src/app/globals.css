@@ -1045,11 +1045,9 @@ body {
         clip-path: inset(0 0 0 0 round 10px);
       }
     }
-    @keyframes rule-in {
-      from {
-        background-size: 0% 1px;
-      }
-    }
+  }
+}
+
   }
 }
 
