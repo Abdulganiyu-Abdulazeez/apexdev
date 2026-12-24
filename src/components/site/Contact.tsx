@@ -1,6 +1,7 @@
 import CopyEmail from './CopyEmail';
 import LiveType from './LiveType';
-import { contact } from '@/data/work';
+import Screen, { part } from './Screen';
+import { contact, site } from '@/data/work';
 
 export default function Contact() {
   const [user, domain] = contact.email.split('@');
