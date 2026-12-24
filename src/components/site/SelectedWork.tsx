@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import SceneZone from './SceneZone';
 import Hint from './Hint';
 import { flagship, getProject, hostOf, isInDevelopment, liveSite, screenshotsOf } from '@/data/work';
