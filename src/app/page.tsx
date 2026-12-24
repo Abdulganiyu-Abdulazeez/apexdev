@@ -21,11 +21,9 @@ export default function Home() {
     <Deck screens={screens}>
       <Hero />
       <SelectedWork />
-      <SceneZone scene="quiet" className="calm">
-        <WorkIndex items={otherRows} />
-        <About />
-        <Contact />
-      </SceneZone>
-    </>
+      <WorkIndex items={otherRows} />
+      <About />
+      <Contact />
+    </Deck>
   );
 }
