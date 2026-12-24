@@ -43,7 +43,7 @@ export default function SelectedWork() {
                     </>
                   )}
                 </dl>
-                <div className="work-actions">
+                <div className="work-actions m" style={part(0.65, 54)}>
                   <MorphLink
                     href={`/projects/${p.slug}`}
                     morph={`work-${f.slug}`}
