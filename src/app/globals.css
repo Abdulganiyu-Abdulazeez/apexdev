@@ -462,24 +462,6 @@ body {
 
 /* ---------- Selected work ---------- */
 
-.section-head {
-  min-height: 60svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 12vh;
-  padding-bottom: 6vh;
-}
-
-.work {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 12vh;
-  padding-bottom: 12vh;
-}
 /* Keeps text legible over the world without hiding it. */
 .work::before {
   content: '';
