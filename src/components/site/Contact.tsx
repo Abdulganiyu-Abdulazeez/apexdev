@@ -10,7 +10,7 @@ export default function Contact() {
       <h2 className="section-title m" style={part(0, 90)}>
         Contact
       </h2>
-      <p className="section-lede">If you are hiring, or have a product that needs a frontend people remember, write to me.</p>
+      <p className="section-lede m" style={part(0.2, 80)}>If you are hiring, or have a product that needs a frontend people remember, write to me.</p>
 
       <a href={`mailto:${contact.email}`} className="contact-email" data-cursor="Write">
         <LiveType weight={[650, 800]} width={[78, 88]} reach={1.6}>
