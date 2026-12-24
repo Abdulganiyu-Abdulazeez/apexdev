@@ -56,6 +56,10 @@ body {
 [id] {
   scroll-margin-top: 5.5rem;
 }
+.zone,
+#work {
+  scroll-margin-top: 0;
+}
 
 .gutter {
   padding-left: var(--gutter);
