@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Hint from './Hint';
+import LiveType from './LiveType';
 import MorphLink from './MorphLink';
 import ProjectDock from './ProjectDock';
 import Tilt from './Tilt';
