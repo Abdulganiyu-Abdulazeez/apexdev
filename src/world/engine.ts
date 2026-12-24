@@ -30,6 +30,8 @@ interface Slot {
   layer: WorldLayer;
   opacity: number;
   target: number;
+  /** Camera zoom: worlds arrive from a distance and leave past the viewer. */
+  zoom: number;
 }
 
 const INTERACTIVE = 'a, button, input, textarea, select, label, summary, [role="button"], [data-no-world]';
