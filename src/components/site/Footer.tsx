@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { site } from '@/data/work';
 
+/** Closes the case studies. The home page has its own, on the contact screen. */
 export default function Footer() {
   return (
     <footer className="footer gutter">
