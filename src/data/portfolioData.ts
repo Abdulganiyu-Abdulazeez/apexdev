@@ -903,7 +903,7 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     ],
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Markdown', 'Vercel'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://devmatrix-notes.vercel.app',
+    liveUrl: '',
     architectureSnippet: {
       filename: 'hooks/useScratchpad.ts',
       language: 'typescript',
