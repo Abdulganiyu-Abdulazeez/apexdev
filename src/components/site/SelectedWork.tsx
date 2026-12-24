@@ -70,21 +70,24 @@ export default function SelectedWork() {
               </div>
 
               {shot && (
-                <Link
-                  href={`/projects/${p.slug}`}
-                  className="work-shot"
-                  data-cursor="Open"
-                  aria-label={`${f.name} case study`}
-                  tabIndex={-1}
-                >
-                  <Image
-                    src={shot}
-                    alt={`${f.name} home page`}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, 92vw"
-                    priority={index === 0}
-                  />
-                </Link>
+                <Tilt className="work-shot-place">
+                  <MorphLink
+                    href={`/projects/${p.slug}`}
+                    morph={`work-${f.slug}`}
+                    className="work-shot"
+                    data-cursor="Open"
+                    aria-label={`${f.name} case study`}
+                    tabIndex={-1}
+                  >
+                    <Image
+                      src={shot}
+                      alt={`${f.name} home page`}
+                      fill
+                      sizes="(min-width: 1024px) 30vw, 92vw"
+                      priority={index === 0}
+                    />
+                  </MorphLink>
+                </Tilt>
               )}
             </article>
           </SceneZone>
