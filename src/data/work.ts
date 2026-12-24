@@ -12,7 +12,7 @@ export const site = {
   // Check the order: this is what the hero sets in very large type.
   fullName: ['Abdulganiyu', 'Abdulazeez'] as const,
   brand: 'apexdev',
-  url: 'https://apexdev-nine.vercel.app',
+  url: 'https://apexdev20.vercel.app',
   repo: 'https://github.com/Abdulganiyu-Abdulazeez/apexdev',
 };
 
