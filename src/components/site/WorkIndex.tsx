@@ -60,7 +60,7 @@ export default function WorkIndex({ items }: { items: IndexItem[] }) {
         ))}
       </ul>
       <Preview items={items} shown={shown} />
-    </section>
+    </Screen>
   );
 }
 
