@@ -680,11 +680,11 @@ function pickReadableText(bgHex: string, darkInk: string): string {
     logoUrl: '/images/projects/orbit.svg',
     screenshots: ['/images/projects/orbit.jpg'],
     summary:
-      'Interactive 3D indoor map with multi-level floor switching, A* pathfinding between rooms, POI markers, and smooth WebGL rendering.',
+      'A community map for dense places that big maps get wrong, starting with the University of Lagos: local names, walking directions and live location sharing with friends.',
     challenge:
-      'Rendering complex building geometries in mobile web browsers while maintaining 60 FPS.',
+      'Mainstream maps lose you in the last few hundred metres of a campus. Halls go by names that aren’t on the map, footpaths are missing, and finding a friend at an event still takes three phone calls.',
     myRole:
-      'Full-Stack & 3D Developer. Built the Three.js scene, geometry instancing, camera controls, and pathfinding algorithm.',
+      'Full stack: the MapLibre interface, live tracking and route following, the Django API and the WebSocket location channel.',
     architecturePoints: [
       {
         title: 'Three.js Instanced Geometries',
