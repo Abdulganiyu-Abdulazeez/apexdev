@@ -1180,6 +1180,14 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
     rotateZ(calc((1 - var(--t)) * -38deg));
 }
 
+/* Eventic: opens from the middle like its curtain. */
+[data-enter='curtain'] .live-letter {
+  transform: translateX(calc((1 - var(--t)) * (var(--n) / 2 - var(--i)) * 0.42em)) scaleX(calc(0.2 + var(--t) * 0.8));
+}
+[data-enter='curtain'] .work-shot-place {
+  clip-path: inset(-2% calc((1 - var(--t)) * 50% - 2%) round 12px);
+}
+
   }
 }
 
