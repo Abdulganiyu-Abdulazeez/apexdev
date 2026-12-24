@@ -613,7 +613,7 @@ function pickReadableText(bgHex: string, darkInk: string): string {
     logoUrl: '/images/projects/peda-logo.webp',
     screenshots: ['/images/projects/peda.png'],
     summary:
-      'Engineered the full-stack web platform for PEDA (Produce Export Development Alliance at peda-lv65.vercel.app), establishing an agrifood export enabler and trade infrastructure engine connecting verified African agricultural producers, aggregators, and exporters to global buyers.',
+      'An agrifood export platform connecting verified African producers, aggregators and exporters with buyers abroad.',
     challenge:
       'Designing an accessible, high-performance trade portal that simplifies cross-border produce trade, verifies international export standards, and streamlines buyer inquiries.',
     myRole:
