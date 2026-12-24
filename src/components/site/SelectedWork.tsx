@@ -63,7 +63,9 @@ export default function SelectedWork() {
                     </a>
                   )}
                 </div>
-                <Hint fine={f.hint} touch={f.touchHint} className="work-hint" />
+                <div className="m" style={part(0.8, 42)}>
+                  <Hint fine={f.hint} touch={f.touchHint} className="work-hint" />
+                </div>
               </div>
 
               {shot && (
