@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Newsreader } from 'next/font/google';
+import localFont from 'next/font/local';
 import World from '@/components/site/World';
 import Cursor from '@/components/site/Cursor';
 import Nav from '@/components/site/Nav';
