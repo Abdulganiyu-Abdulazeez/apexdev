@@ -398,6 +398,11 @@ body {
   line-height: 1.5;
   color: rgba(236, 232, 223, 0.88);
 }
+@media (max-width: 767px) {
+  .hero-intro {
+    text-shadow: 0 0 1.2rem var(--ink), 0 0 0.6rem var(--ink), 0 0 0.3rem var(--ink);
+  }
+}
 .hero-name {
   font-size: clamp(3.4rem, 14.5vw, 15rem);
   font-weight: 700;
