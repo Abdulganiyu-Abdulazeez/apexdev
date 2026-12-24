@@ -209,6 +209,17 @@ body {
   transition: opacity 0.25s;
 }
 
+/* ---------- Live type ---------- */
+
+.live {
+  position: relative;
+  white-space: nowrap;
+}
+.live-letter {
+  display: inline-block;
+  will-change: font-variation-settings;
+}
+
 /* ---------- Shared type and controls ---------- */
 
 .button {
