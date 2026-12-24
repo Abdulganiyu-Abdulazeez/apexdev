@@ -32,8 +32,8 @@ export default function Hero() {
           </a>
         </div>
         <Hint
-          fine="Move your cursor. Every project below has a world of its own."
-          touch="Every project below has a world of its own."
+          fine="Scroll, or press the down arrow. Every project has a world of its own."
+          touch="Swipe up. Every project has a world of its own."
         />
       </div>
     </SceneZone>
