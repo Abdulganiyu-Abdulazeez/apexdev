@@ -996,16 +996,16 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     myRole: 'Creator: the Kotlin app and widget, and the Vue landing page.',
     architecturePoints: [
       {
-        title: 'Dice Trigger Animation',
+        title: 'The launcher does the turning',
         detail:
-          'Created CSS keyframe rotations and loading states during API fetch cycles.',
-        techHighlight: 'React State + CSS Animations',
+          'The widget is a flipper view on a two-minute interval, so the home screen turns the card itself and the app never wakes the phone for it.',
+        techHighlight: 'Kotlin, AdapterViewFlipper',
       },
       {
-        title: 'Throttled API Hook',
+        title: 'One clock for the app and the card',
         detail:
-          'Protected the Advice Slip REST API endpoint against rapid click spamming.',
-        techHighlight: 'Custom Fetch Hook',
+          'Each saved reflection belongs to a two-minute slot of the clock, so the app always opens on the same words the card is showing.',
+        techHighlight: 'Slot index from system time',
       },
     ],
     metrics: [
