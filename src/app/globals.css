@@ -563,8 +563,47 @@ body {
   margin-top: 2.5rem;
 }
 @media (max-width: 1023px) {
-  .work::before {
-    background: linear-gradient(180deg, rgba(13, 23, 25, 0.2) 0%, rgba(13, 23, 25, 0.75) 40%, rgba(13, 23, 25, 0.75) 100%);
+  .work::before,
+  #eventic.work::before,
+  #aehub-platform.work::before {
+    background: linear-gradient(180deg, rgba(13, 23, 25, 0.2) 0%, rgba(13, 23, 25, 0.8) 32%, rgba(13, 23, 25, 0.8) 100%);
+  }
+}
+
+/* ---------- Project dock ---------- */
+
+.dock {
+  position: fixed;
+  inset: auto 0 max(1.25rem, env(safe-area-inset-bottom)) 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--spring);
+}
+.dock[data-open='true'] {
+  opacity: 1;
+  transform: none;
+}
+.dock[data-open='true'] .dock-row {
+  pointer-events: auto;
+}
+.dock-row {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dock-row::-webkit-scrollbar {
+  display: none;
+}
+@media (pointer: coarse) {
+  .dock-row [data-glide] {
+    padding-block: 0.7rem;
   }
 }
 
