@@ -1,4 +1,5 @@
 import CopyEmail from './CopyEmail';
+import LiveType from './LiveType';
 import { contact } from '@/data/work';
 
 export default function Contact() {
