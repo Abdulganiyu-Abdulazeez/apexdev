@@ -249,6 +249,7 @@ export function createWorld(container: HTMLElement) {
     renderer.clear();
     for (const s of slots) {
       s.layer.setOpacity(s.opacity);
+      fly(s.layer.camera, reducedMotion ? 1 : s.zoom, reducedMotion ? 0 : lean);
       s.layer.update(ctx);
       renderer.clearDepth();
       renderer.render(s.layer.scene, s.layer.camera);
