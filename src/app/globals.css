@@ -1170,6 +1170,16 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   transform: scale(calc(1 + (1 - var(--t)) * var(--t) * 0.5));
 }
 
+/* Orbit: a flat map that stands up. */
+[data-enter='campus'] .live-letter {
+  transform-origin: 50% 320%;
+  transform: rotate(calc((1 - var(--t)) * -75deg));
+}
+[data-enter='campus'] .work-shot-place {
+  transform: perspective(1200px) translateZ(calc((1 - var(--t)) * -500px)) rotateX(calc((1 - var(--t)) * 74deg))
+    rotateZ(calc((1 - var(--t)) * -38deg));
+}
+
   }
 }
 
