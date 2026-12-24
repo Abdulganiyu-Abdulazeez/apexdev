@@ -94,14 +94,7 @@ export const otherProjects: Array<{ slug: string; line: string }> = [
   { slug: 'hansha', line: 'A verse, quote or proverb on your Android home screen.' },
   { slug: 'htc-camp-portal', line: 'Registration and cohort management for a tech bootcamp.' },
   { slug: 'luminar-ai', line: 'An AI tutor with virtual labs. In development.' },
-];
-
-export const lab: Array<{ slug: string; line: string }> = [
-  { slug: 'algo-visualizer', line: 'Sorting and pathfinding, step by step.' },
-  { slug: 'dev-matrix-notes', line: 'A keyboard-first markdown scratchpad.' },
-  { slug: 'mirror-me', line: 'Anonymous feedback links.' },
-  { slug: 'advice-generator-app', line: 'Frontend Mentor challenge.' },
-  { slug: 'rock-paper-scissors-app', line: 'Frontend Mentor challenge.' },
+  { slug: 'askmirror', line: 'Honest, anonymous messages and voice notes from one link.' },
 ];
 
 export function getProject(slug: string): ProjectItem | undefined {
