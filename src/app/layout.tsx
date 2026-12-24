@@ -4,6 +4,8 @@ import World from '@/components/site/World';
 import Cursor from '@/components/site/Cursor';
 import Nav from '@/components/site/Nav';
 import Footer from '@/components/site/Footer';
+import Magnetism from '@/components/site/Magnetism';
+import { MorphListener } from '@/components/site/MorphLink';
 import { site } from '@/data/work';
 import './globals.css';
 
