@@ -22,7 +22,7 @@ export default function Contact() {
         </LiveType>
       </a>
 
-      <div className="contact-row">
+      <div className="contact-row m" style={part(0.7, 60)}>
         <CopyEmail email={contact.email} />
         <ul className="contact-links">
           {contact.links.map((l) => (
