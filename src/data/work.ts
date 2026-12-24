@@ -90,7 +90,9 @@ export const flagship: Flagship[] = [
 export const otherProjects: Array<{ slug: string; line: string }> = [
   { slug: 'dervac-hub', line: 'Website and course portal for a Lagos tech training hub.' },
   { slug: 'ictopia', line: 'Competition platform for student tech teams.' },
-  { slug: 'sheltersense-ai', line: 'Checks rental listings and leases for scam signs. In development.' },
+  { slug: 'peda-platform', line: 'Agrifood export platform linking African producers to buyers abroad.' },
+  { slug: 'hansha', line: 'A verse, quote or proverb on your Android home screen.' },
+  { slug: 'htc-camp-portal', line: 'Registration and cohort management for a tech bootcamp.' },
   { slug: 'luminar-ai', line: 'An AI tutor with virtual labs. In development.' },
 ];
 
