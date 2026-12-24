@@ -1161,6 +1161,15 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   backface-visibility: hidden;
 }
 
+/* Recova: swells in on a beat. */
+[data-enter='pulse'] .live-letter {
+  transform: scale(calc(1 + (1 - var(--t)) * 1.6 * var(--t) * 2 - (1 - var(--t))));
+}
+[data-enter='pulse'] .work-shot-place {
+  clip-path: circle(calc(var(--t) * 78%) at 50% 50%);
+  transform: scale(calc(1 + (1 - var(--t)) * var(--t) * 0.5));
+}
+
   }
 }
 
