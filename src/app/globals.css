@@ -20,6 +20,8 @@
   --accent: var(--paper);
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* A soft spring: a small overshoot, then rest. */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.108 24.6%, 1.121, 1.118 27.7%, 1.089 31.2%, 1.02 39.8%, 0.997 44.8%, 0.987 49.4%, 0.985 54.5%, 0.999 75.8%, 1);
   color-scheme: dark;
 }
 
