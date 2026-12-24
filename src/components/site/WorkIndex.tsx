@@ -28,8 +28,8 @@ export default function WorkIndex({ items }: { items: IndexItem[] }) {
   }, []);
 
   return (
-    <section id="more" aria-labelledby="more-work" className="gutter index-wrap">
-      <h2 id="more-work" className="section-title">
+    <Screen id="more" scene="quiet" enter="board" className="calm">
+      <h2 className="section-title m" style={part(0, 90)}>
         Other projects
       </h2>
       <ul className="index" onPointerLeave={() => setShown(null)}>
