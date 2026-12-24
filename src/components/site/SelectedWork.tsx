@@ -23,7 +23,7 @@ export default function SelectedWork() {
         const live = liveSite(p);
         const repo = repoLink(p);
         return (
-          <SceneZone key={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
+          <SceneZone key={f.slug} id={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
             <article
               className="work-grid"
               style={{ ['--accent' as string]: p.accentColor ?? '#ECE8DF' }}
