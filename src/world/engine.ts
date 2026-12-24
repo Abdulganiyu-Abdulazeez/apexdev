@@ -228,6 +228,7 @@ export function createWorld(container: HTMLElement) {
       s.opacity += (s.target - s.opacity) * (1 - Math.exp(-dt * (reducedMotion ? 20 : 2.6)));
       if (Math.abs(s.target - s.opacity) > 0.003) fading = true;
       else s.opacity = s.target;
+      s.zoom += ((s.target ? 1 : LEAVE) - s.zoom) * (1 - Math.exp(-dt * (s.target ? 2.4 : 1.6)));
     }
     for (let i = slots.length - 1; i >= 0; i--) {
       if (slots[i].target === 0 && slots[i].opacity === 0) {
