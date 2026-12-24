@@ -77,13 +77,13 @@ export const flagship: Flagship[] = [
     touchHint: 'Tap the curtain to dress it in two new colours.',
   },
   {
-    slug: 'orbit-navigator',
-    name: 'Orbit',
-    scene: 'floors',
-    pitch: 'A 3D indoor map that routes you between rooms across floors, in the browser. In development.',
-    role: 'Everything: the Three.js scene, instanced geometry, camera controls and the pathfinding.',
-    hint: 'Point at a room on the top floor. The route follows.',
-    touchHint: 'Touch a room on the top floor to route there.',
+    slug: 'plugr-engine',
+    name: 'Plugr',
+    scene: 'network',
+    pitch: 'A marketplace for finding verified local artisans, where booking happens in WhatsApp and the web stays in sync.',
+    role: 'Full stack: the Next.js app, artisan profiles, the database and the WhatsApp Cloud API webhooks.',
+    hint: 'Move to send booking requests through the network. Click to send a big one.',
+    touchHint: 'Tap to send a booking request through the network.',
   },
 ];
 
