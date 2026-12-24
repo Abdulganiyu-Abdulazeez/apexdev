@@ -20,6 +20,9 @@ const factories: Record<SceneKey, (o: LayerOptions) => WorldLayer> = {
   pulse: createPulse,
   boxes: createBoxes,
   floors: createFloors,
+  curtain: createCurtain,
+  campus: createCampus,
+  deck: createDeck,
 };
 
 interface Slot {
