@@ -22,7 +22,7 @@ export default function Hero() {
         </LiveType>
       </h1>
 
-      <div className="hero-foot">
+      <div className="hero-foot m" style={part(0, 40)}>
         <div className="hero-actions">
           <Link href="/#work" className="button">
             See selected work
