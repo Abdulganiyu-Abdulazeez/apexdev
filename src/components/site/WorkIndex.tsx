@@ -36,8 +36,8 @@ export default function WorkIndex({ items }: { items: IndexItem[] }) {
         {items.map((p, i) => (
           <li
             key={p.slug}
-            className="index-row"
-            style={{ ['--accent' as string]: p.accent, ['--i' as string]: i }}
+            className="index-row m"
+            style={{ ...part(0.12 + i * 0.1, 80 - i * 7), ['--accent' as string]: p.accent }}
             onPointerEnter={() => setShown(p.shot ? p.slug : null)}
           >
             <MorphLink href={`/projects/${p.slug}`} morph={`index-${p.slug}`} className="index-name">
