@@ -1188,6 +1188,14 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   clip-path: inset(-2% calc((1 - var(--t)) * 50% - 2%) round 12px);
 }
 
+/* Plugr: connects from the side, one after another. */
+[data-enter='network'] .live-letter {
+  transform: translateX(calc((1 - var(--t)) * -34vw)) skewX(calc((1 - var(--t)) * 28deg));
+}
+[data-enter='network'] .work-shot-place {
+  transform: translateX(calc((1 - var(--t)) * 46vw)) skewX(calc((1 - var(--t)) * -16deg));
+}
+
   }
 }
 
