@@ -32,13 +32,22 @@ export interface Flagship {
 
 export const flagship: Flagship[] = [
   {
-    slug: 'plugr-engine',
-    name: 'Plugr',
-    scene: 'network',
-    pitch: 'A marketplace for finding verified local artisans, where booking happens in WhatsApp and the web stays in sync.',
-    role: 'Full stack: the Next.js app, artisan profiles, the database and the WhatsApp Cloud API webhooks.',
-    hint: 'Move to send booking requests through the network. Click to send a big one.',
-    touchHint: 'Tap to send a booking request through the network.',
+    slug: 'trendora-stores',
+    name: 'Trendora',
+    scene: 'boxes',
+    pitch: 'An online store with instant product filtering and a cart that survives a refresh.',
+    role: 'Frontend: product layout, variant selector, the Zustand cart store and checkout.',
+    hint: 'Grab a box and throw it.',
+    touchHint: 'Tap a box to knock it away.',
+  },
+  {
+    slug: 'aehub-platform',
+    name: 'AEHub',
+    scene: 'deck',
+    pitch: 'A learning community where people pick up practical tech skills, take quizzes and look for jobs.',
+    role: 'Frontend and full stack: the interface, lesson progress, the quizzes and the jobs board.',
+    hint: 'Move across the cards to answer them. Click to turn the whole deck.',
+    touchHint: 'Tap to turn the whole deck.',
   },
   {
     slug: 'recova-health',
