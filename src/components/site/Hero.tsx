@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SceneZone from './SceneZone';
 import Hint from './Hint';
+import LiveType from './LiveType';
 import { contact, site } from '@/data/work';
 
 export default function Hero() {
