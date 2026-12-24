@@ -198,6 +198,14 @@ export function createWorld(container: HTMLElement) {
   let raf = 0;
   let last = performance.now();
   let hint: string | null = null;
+  let lastScroll = window.scrollY;
+  let lean = 0;
+
+  const fly = (camera: THREE.Camera, zoom: number, offset: number) => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) return;
+    camera.zoom = zoom;
+    camera.setViewOffset(width, height, 0, offset, width, height);
+  };
 
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
