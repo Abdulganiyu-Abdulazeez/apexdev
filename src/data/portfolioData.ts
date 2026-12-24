@@ -936,11 +936,10 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     previewImage: '/images/projects/askmirror.jpg',
     screenshots: ['/images/projects/askmirror.jpg'],
     summary:
-      'An ongoing web application solution for receiving anonymous messages, constructive feedback, and candid self-reviews from friends and colleagues.',
+      'Share one link and get honest, anonymous messages and voice notes from anyone. The people who reply never need an account.',
     challenge:
-      'Ensuring complete sender anonymity while maintaining a seamless link-sharing experience and real-time message delivery.',
-    myRole:
-      'Creator & Full-Stack Developer. Built the feedback link generator, anonymous submission flow, and user dashboard.',
+      'People are only honest when they are sure nobody will know it was them, and only reply when it takes a few seconds. The reply page had to ask for nothing, and still keep spam and strangers’ eyes out.',
+    myRole: 'Creator: the React app, the Express API and the Supabase schema.',
     architecturePoints: [
       {
         title: 'Anonymous Link Engine',
