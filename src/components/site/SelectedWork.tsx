@@ -93,6 +93,10 @@ export default function SelectedWork() {
           </SceneZone>
         );
       })}
+
+      <ProjectDock
+        items={flagship.map((f) => ({ slug: f.slug, name: f.name, color: getProject(f.slug)?.accentColor ?? '#ECE8DF' }))}
+      />
     </div>
   );
 }
