@@ -694,21 +694,6 @@ body {
 
 /* ---------- About ---------- */
 
-.about {
-  padding-top: 16vh;
-  padding-bottom: 6vh;
-}
-.about-grid {
-  display: grid;
-  gap: 4rem;
-  margin-top: 3rem;
-}
-@media (min-width: 1024px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 6vw;
-  }
-}
 .prose p {
   max-width: 58ch;
   font-family: var(--font-text), Georgia, serif;
