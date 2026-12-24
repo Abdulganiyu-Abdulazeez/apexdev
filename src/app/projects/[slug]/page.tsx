@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import SetScene from '@/components/site/SetScene';
 import Hint from '@/components/site/Hint';
+import MorphLink from '@/components/site/MorphLink';
+import Tilt from '@/components/site/Tilt';
 import {
   getFlagship,
   getProject,
