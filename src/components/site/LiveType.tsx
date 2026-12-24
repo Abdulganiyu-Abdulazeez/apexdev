@@ -74,7 +74,7 @@ export default function LiveType({ children, weight, width = [75, 75], reach = 1
   }, [w0, w1, d0, d1, reach]);
 
   return (
-    <span ref={root} className={`live ${className}`}>
+    <span ref={root} className={`live ${className}`} style={{ ['--n' as string]: children.length }}>
       <span className="sr-only">{children}</span>
       <span aria-hidden="true">
         {Array.from(children).map((ch, i) => (
