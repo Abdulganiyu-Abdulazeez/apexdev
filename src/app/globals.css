@@ -539,8 +539,8 @@ body {
 }
 @media (max-width: 1023px) {
   .work::before,
-  #eventic.work::before,
-  #aehub-platform.work::before {
+  .work[data-enter='curtain']::before,
+  .work[data-enter='deck']::before {
     background: linear-gradient(180deg, rgba(13, 23, 25, 0.2) 0%, rgba(13, 23, 25, 0.8) 32%, rgba(13, 23, 25, 0.8) 100%);
   }
 }
