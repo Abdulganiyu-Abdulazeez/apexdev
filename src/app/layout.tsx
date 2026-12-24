@@ -18,9 +18,11 @@ const display = localFont({
   declarations: [{ prop: 'font-stretch', value: '75% 100%' }],
 });
 
-const text = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
+const text = localFont({
+  src: [
+    { path: '../fonts/newsreader-latin-wght-normal.woff2', weight: '200 800', style: 'normal' },
+    { path: '../fonts/newsreader-latin-wght-italic.woff2', weight: '200 800', style: 'italic' },
+  ],
   variable: '--font-text',
   display: 'swap',
 });
