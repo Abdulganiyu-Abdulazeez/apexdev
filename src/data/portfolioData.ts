@@ -716,13 +716,15 @@ function pickReadableText(bgHex: string, darkInk: string): string {
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/orbit',
     liveUrl: 'https://orbitlocalmap.vercel.app',
     architectureSnippet: {
-      filename: 'pathfinding/astar.ts',
+      filename: 'frontend/src/utils/route.ts',
       language: 'typescript',
-      code: `export function findShortestPath(startNode: Node, endNode: Node, graph: NodeGraph): Node[] {
-  const openSet: Node[] = [startNode];
-  const cameFrom = new Map<string, Node>();
-  return reconstructPath(cameFrom, endNode);
-}`,
+      code: `const { offM, alongM, totalM } = project(coords, at);
+const remainingM = Math.max(0, totalM - alongM);
+const stepAlong = route.steps.map(
+  ({ coordinate: [lng, lat] }) => project(coords, { lat, lng }).alongM,
+);
+const upcoming = stepAlong.findIndex((m) => m > alongM + AT_TURN_M);
+const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     },
   },
   {
