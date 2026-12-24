@@ -87,7 +87,7 @@ export const flagship: Flagship[] = [
   },
 ];
 
-export const moreWork: Array<{ slug: string; line: string }> = [
+export const otherProjects: Array<{ slug: string; line: string }> = [
   { slug: 'dervac-hub', line: 'Website and course portal for a Lagos tech training hub.' },
   { slug: 'aehub-platform', line: 'Learning community with lessons, quizzes and a jobs board.' },
   { slug: 'htc-camp-portal', line: 'Registration and cohort management for a tech bootcamp.' },
