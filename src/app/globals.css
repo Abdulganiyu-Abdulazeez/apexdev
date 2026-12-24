@@ -853,11 +853,33 @@ body {
 /* ---------- Case study ---------- */
 
 .case-head {
+  position: relative;
   min-height: 94svh;
   display: flex;
   flex-direction: column;
   padding-top: 6.5rem;
   padding-bottom: 8vh;
+}
+.case-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 23, 25, 0.82) 0%, rgba(13, 23, 25, 0.5) 40%, rgba(13, 23, 25, 0) 72%);
+  pointer-events: none;
+}
+.case-head > * {
+  position: relative;
+}
+[data-scene='curtain'] .case-head::before,
+[data-scene='deck'] .case-head::before {
+  background: linear-gradient(90deg, rgba(13, 23, 25, 0.94) 0%, rgba(13, 23, 25, 0.84) 38%, rgba(13, 23, 25, 0) 74%);
+}
+@media (max-width: 1023px) {
+  .case-head::before,
+  [data-scene='curtain'] .case-head::before,
+  [data-scene='deck'] .case-head::before {
+    background: linear-gradient(180deg, rgba(13, 23, 25, 0.3) 0%, rgba(13, 23, 25, 0.78) 45%);
+  }
 }
 .case-back {
   align-self: flex-start;
