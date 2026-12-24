@@ -86,7 +86,9 @@ export default function Deck({ screens, children }: Props) {
     const last = zones.length - 1;
 
     const unit = () => zones[0].offsetHeight || window.innerHeight;
-    const wanted = () => Math.min(last, Math.max(0, window.scrollY / unit()));
+    /** How far a finger is pulling the current screen, in screens. */
+    let drag = 0;
+    const wanted = () => Math.min(last, Math.max(0, window.scrollY / unit() + drag));
 
     let cur = wanted();
     let vel = 0;
@@ -122,7 +124,8 @@ export default function Deck({ screens, children }: Props) {
         vel = 0;
       } else {
         // Critically damped spring: eases in, eases out, never overshoots.
-        const w = 6.4;
+        // While a finger is down it has to keep up with it.
+        const w = drag ? 18 : 6.4;
         const a = w * w * (goal - cur) - 2 * w * vel;
         vel += a * dt;
         cur += vel * dt;
@@ -186,6 +189,37 @@ export default function Deck({ screens, children }: Props) {
       step(Math.sign(e.deltaY));
     };
 
+    let touch: { x: number; y: number; at: number; axis: '' | 'x' | 'y' } | null = null;
+    const onTouchStart = (e: TouchEvent) => {
+      const zoomedIn = (window.visualViewport?.scale ?? 1) > 1.01;
+      const t = e.touches[0];
+      drag = 0;
+      touch = e.touches.length > 1 || zoomedIn ? null : { x: t.clientX, y: t.clientY, at: performance.now(), axis: '' };
+      wake();
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!touch) return;
+      const dx = e.touches[0].clientX - touch.x;
+      const dy = e.touches[0].clientY - touch.y;
+      if (!touch.axis && Math.hypot(dx, dy) > 6) touch.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      // Sideways belongs to the dock.
+      if (touch.axis === 'x') return;
+      if (e.cancelable) e.preventDefault();
+      if (touch.axis !== 'y') return;
+      drag = Math.max(-0.4, Math.min(0.4, (-dy / window.innerHeight) * 0.6));
+      wake();
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!touch) return;
+      const dy = e.changedTouches[0].clientY - touch.y;
+      const quick = performance.now() - touch.at < 300;
+      const go = touch.axis !== 'x' && e.type === 'touchend' && Math.abs(dy) > (quick ? 28 : 45);
+      touch = null;
+      drag = 0;
+      if (go) step(-Math.sign(dy));
+      wake();
+    };
+
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target as HTMLElement;
@@ -212,11 +246,19 @@ export default function Deck({ screens, children }: Props) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('keydown', onKey);
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd);
+    window.addEventListener('touchcancel', onTouchEnd);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
       panels.forEach((panel) => {
         panel.inert = false;
         panel.removeAttribute('data-moving');
