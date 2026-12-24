@@ -1,7 +1,24 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useRef } from 'react';
+import Glide from './Glide';
+import { useActiveSection } from './useActiveSection';
 import { contact, site } from '@/data/work';
 
+const links = [
+  { key: 'work', label: 'Work' },
+  { key: 'about', label: 'About' },
+  { key: 'contact', label: 'Contact' },
+];
+
 export default function Nav() {
+  const path = usePathname();
+  const row = useRef<HTMLUListElement>(null);
+  const section = useActiveSection('work more about contact', path);
+  const active = path.startsWith('/projects') || section === 'more' ? 'work' : section;
+
   return (
     <header className="nav">
       <a href="#main" className="skip-link">
@@ -13,18 +30,17 @@ export default function Nav() {
         <span>{site.brand}</span>
       </Link>
       <nav aria-label="Primary">
-        <ul className="nav-links">
-          <li>
-            <Link href="/#work">Work</Link>
-          </li>
-          <li>
-            <Link href="/#about">About</Link>
-          </li>
-          <li>
-            <Link href="/#contact">Contact</Link>
-          </li>
+        <ul ref={row} className="nav-links pills">
+          <Glide row={row} active={active} />
+          {links.map((l) => (
+            <li key={l.key}>
+              <Link href={`/#${l.key}`} data-glide={l.key} aria-current={active === l.key ? 'true' : undefined}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
           <li className="nav-optional">
-            <a href={contact.resume} target="_blank" rel="noreferrer">
+            <a href={contact.resume} target="_blank" rel="noreferrer" data-glide="resume">
               Résumé
             </a>
           </li>
