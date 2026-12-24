@@ -401,7 +401,7 @@ body {
   }
 }
 .hero-name {
-  font-size: clamp(3.4rem, 14.5vw, 15rem);
+  font-size: clamp(3.4rem, min(14.5vw, 27svh), 15rem);
   font-weight: 700;
   font-variation-settings: 'wdth' 75, 'opsz' 96;
   line-height: 0.84;
