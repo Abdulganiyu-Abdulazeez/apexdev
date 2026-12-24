@@ -217,6 +217,12 @@ export function createWorld(container: HTMLElement) {
     pointer.speed += (rawSpeed - pointer.speed) * (1 - Math.exp(-dt * 10));
     pointer.activity *= Math.exp(-dt * 0.7);
 
+    const scrolled = window.scrollY - lastScroll;
+    lastScroll = window.scrollY;
+    // Jumps (anchor links, route changes) are not momentum.
+    const push = Math.abs(scrolled) > height ? 0 : THREE.MathUtils.clamp((scrolled / Math.max(dt, 0.008)) * 0.05, -90, 90);
+    lean += (push - lean) * (1 - Math.exp(-dt * 5));
+
     let fading = false;
     for (const s of slots) {
       s.opacity += (s.target - s.opacity) * (1 - Math.exp(-dt * (reducedMotion ? 20 : 2.6)));
