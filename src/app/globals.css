@@ -1077,6 +1077,24 @@ body {
   }
 }
 
+/* ---------- Page morph ---------- */
+
+/* Boxes that hug their text, so the name scales instead of ghosting. */
+.work-name,
+.case-title,
+.case-next-title {
+  width: fit-content;
+}
+
+::view-transition-group(project-title) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
