@@ -135,6 +135,21 @@ export function hostOf(url: string) {
   return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 }
 
+/** Rows for the "Other projects" list. */
+export const otherRows = otherProjects.map(({ slug, line }) => {
+  const p = getProject(slug);
+  if (!p) throw new Error(`No project data for "${slug}"`);
+  return {
+    slug,
+    line,
+    title: p.title,
+    accent: p.accentColor ?? '#ECE8DF',
+    shot: screenshotsOf(p)[0] ?? null,
+    live: liveSite(p),
+    repo: repoLink(p),
+  };
+});
+
 export const isInDevelopment = (p: ProjectItem) => p.projectType === 'ONGOING' || p.status === 'ONGOING';
 
 export const contact = {
