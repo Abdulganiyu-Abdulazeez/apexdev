@@ -109,8 +109,9 @@ export function getFlagship(slug: string) {
 export const readingOrder = [...flagship.map((f) => f.slug), ...otherProjects.map((o) => o.slug)];
 
 export function sceneFor(project: ProjectItem): { scene: SceneKey; accent: string } {
-  const f = getFlagship(project.slug);
-  return { scene: f ? f.scene : 'drift', accent: project.accentColor ?? '#ECE8DF' };
+  // PEDA has a world of its own, though it isn't one of the major projects.
+  const own = project.slug === 'peda-platform' ? 'field' : 'drift';
+  return { scene: getFlagship(project.slug)?.scene ?? own, accent: project.accentColor ?? '#ECE8DF' };
 }
 
 /** Only real screenshots. Several projects point at logo SVGs as "screenshots". */
