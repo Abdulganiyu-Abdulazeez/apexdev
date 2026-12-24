@@ -517,7 +517,7 @@ body {
   .work-copy {
     grid-column: 1;
   }
-  .work-shot {
+  .work-shot-place {
     grid-column: 3;
   }
 }
