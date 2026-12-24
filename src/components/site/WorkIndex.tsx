@@ -20,6 +20,13 @@ export interface IndexItem {
 export default function WorkIndex({ items }: { items: IndexItem[] }) {
   const [shown, setShown] = useState<string | null>(null);
 
+  // The row under the cursor leaves without the pointer moving, so clear it on scroll.
+  useEffect(() => {
+    const clear = () => setShown(null);
+    window.addEventListener('scroll', clear, { passive: true });
+    return () => window.removeEventListener('scroll', clear);
+  }, []);
+
   return (
     <section id="more" aria-labelledby="more-work" className="gutter index-wrap">
       <h2 id="more-work" className="section-title">
