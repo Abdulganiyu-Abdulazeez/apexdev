@@ -1244,6 +1244,67 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   }
 }
 
+/* ---------- Rail ---------- */
+
+.rail {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .deck[data-mode='stage'] .rail {
+    position: fixed;
+    right: 1rem;
+    top: 50%;
+    z-index: 30;
+    display: grid;
+    transform: translateY(-50%);
+  }
+}
+.rail a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.rail-tick {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(236, 232, 223, 0.42);
+  transition:
+    height 0.5s var(--spring),
+    background-color 0.25s;
+}
+.rail a:hover .rail-tick {
+  background: var(--paper);
+}
+.rail a[aria-current] .rail-tick {
+  height: 22px;
+  background: var(--paper);
+}
+.rail-label {
+  position: absolute;
+  right: 100%;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(0.5rem);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--spring);
+}
+.rail a:hover .rail-label,
+.rail a:focus-visible .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
   }
 }
 
