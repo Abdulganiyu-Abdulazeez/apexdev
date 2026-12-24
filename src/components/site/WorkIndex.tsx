@@ -1,41 +1,119 @@
-import Link from 'next/link';
-import { getProject, lab, moreWork } from '@/data/work';
+'use client';
 
-function Rows({ items }: { items: Array<{ slug: string; line: string }> }) {
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import MorphLink from './MorphLink';
+
+export interface IndexItem {
+  slug: string;
+  title: string;
+  line: string;
+  accent: string;
+  shot: string | null;
+  live: string | null;
+  repo: string | null;
+}
+
+/** The rest of the work. Hovering a row brings up its screenshot beside the cursor. */
+export default function WorkIndex({ items }: { items: IndexItem[] }) {
+  const [shown, setShown] = useState<string | null>(null);
+
   return (
-    <ul className="index">
-      {items.map(({ slug, line }) => {
-        const p = getProject(slug);
-        if (!p) return null;
-        return (
-          <li key={slug}>
-            <Link href={`/projects/${slug}`} className="index-row" style={{ ['--accent' as string]: p.accentColor }}>
-              <span className="index-name">{p.title}</span>
-              <span className="index-line">{line}</span>
-            </Link>
+    <section id="more" aria-labelledby="more-work" className="gutter index-wrap">
+      <h2 id="more-work" className="section-title">
+        Other projects
+      </h2>
+      <ul className="index" onPointerLeave={() => setShown(null)}>
+        {items.map((p, i) => (
+          <li
+            key={p.slug}
+            className="index-row"
+            style={{ ['--accent' as string]: p.accent, ['--i' as string]: i }}
+            onPointerEnter={() => setShown(p.shot ? p.slug : null)}
+          >
+            <MorphLink href={`/projects/${p.slug}`} morph={`index-${p.slug}`} className="index-name">
+              <span id={`index-${p.slug}`}>{p.title}</span>
+            </MorphLink>
+            <span className="index-line">{p.line}</span>
+            <span className="index-links" onPointerEnter={() => setShown(null)}>
+              {p.live && (
+                <a href={p.live} target="_blank" rel="noreferrer" aria-label={`${p.title}, live site`}>
+                  Live site
+                </a>
+              )}
+              {p.repo && (
+                <a href={p.repo} target="_blank" rel="noreferrer" aria-label={`${p.title}, source code`}>
+                  Code
+                </a>
+              )}
+            </span>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+      <Preview items={items} shown={shown} />
+    </section>
   );
 }
 
-export default function WorkIndex() {
+function Preview({ items, shown }: { items: IndexItem[]; shown: string | null }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [fine, setFine] = useState(false);
+  const open = shown !== null;
+
+  useEffect(() => {
+    setFine(window.matchMedia('(pointer: fine)').matches);
+  }, []);
+
+  useEffect(() => {
+    if (!fine) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const goal = { x: 0, y: 0 };
+    const at = { x: 0, y: 0 };
+    let swing = 0;
+    let raf = 0;
+    let started = false;
+    const tick = () => {
+      raf = 0;
+      const el = box.current;
+      if (!el) return;
+      const dx = goal.x - at.x;
+      const dy = goal.y - at.y;
+      at.x += dx * (still ? 1 : 0.13);
+      at.y += dy * (still ? 1 : 0.13);
+      swing += ((still ? 0 : Math.max(-14, Math.min(14, dx * 0.07))) - swing) * 0.12;
+      el.style.transform = `translate3d(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px, 0) rotate(${swing.toFixed(2)}deg)`;
+      if (Math.abs(dx) + Math.abs(dy) + Math.abs(swing) > 0.2) raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e: PointerEvent) => {
+      const w = box.current?.offsetWidth ?? 0;
+      const h = box.current?.offsetHeight ?? 0;
+      goal.x = Math.min(e.clientX + 36, window.innerWidth - w - 24);
+      goal.y = Math.max(90, Math.min(e.clientY - h / 2, window.innerHeight - h - 24));
+      if (!started) {
+        at.x = goal.x;
+        at.y = goal.y;
+        started = true;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', onMove);
+    };
+  }, [fine]);
+
+  if (!fine) return null;
   return (
-    <div className="gutter index-wrap">
-      <section aria-labelledby="more-work">
-        <h2 id="more-work" className="section-title section-title-sm">
-          More client work
-        </h2>
-        <Rows items={moreWork} />
-      </section>
-      <section aria-labelledby="lab">
-        <h2 id="lab" className="section-title section-title-sm">
-          Lab
-        </h2>
-        <p className="section-lede">Small things I built to learn something or to play.</p>
-        <Rows items={lab} />
-      </section>
+    <div ref={box} aria-hidden="true" className="preview" data-open={open}>
+      <div className="preview-frame">
+        {items.map(
+          (p) =>
+            p.shot && (
+              <Image key={p.slug} src={p.shot} alt="" fill sizes="360px" data-on={shown === p.slug || undefined} />
+            ),
+        )}
+      </div>
     </div>
   );
 }
