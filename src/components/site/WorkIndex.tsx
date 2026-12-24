@@ -113,7 +113,7 @@ function Preview({ items, shown }: { items: IndexItem[]; shown: string | null })
   }, [fine]);
 
   if (!fine) return null;
-  return (
+  return createPortal(
     <div ref={box} aria-hidden="true" className="preview" data-open={open}>
       <div className="preview-frame">
         {items.map(
