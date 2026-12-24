@@ -1036,18 +1036,6 @@ body {
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
-    .timeline li {
-      border-top-color: transparent;
-      background: linear-gradient(var(--mist), var(--mist)) no-repeat 0 0 / 100% 1px;
-      animation: rule-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-    @keyframes shot-in {
-      from {
-        transform: translateY(9rem) scale(0.86);
-      }
-    }
     @keyframes open-up {
       from {
         clip-path: inset(0 16% 0 16% round 28px);
