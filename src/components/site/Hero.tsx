@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import SceneZone from './SceneZone';
+import Screen, { part } from './Screen';
 import Hint from './Hint';
 import LiveType from './LiveType';
 import { contact, site } from '@/data/work';
