@@ -907,6 +907,10 @@ body {
 .case > :not(.case-head) {
   background: rgba(13, 23, 25, 0.86);
 }
+.case[data-scene='curtain'] > :not(.case-head),
+.case[data-scene='deck'] > :not(.case-head) {
+  background: rgba(13, 23, 25, 0.95);
+}
 .case-shot {
   margin: 0;
   padding-top: 4rem;
