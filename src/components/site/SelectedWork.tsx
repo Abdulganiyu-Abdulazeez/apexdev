@@ -26,7 +26,9 @@ export default function SelectedWork() {
             >
               <div className="work-copy">
                 <h3 id={`work-${f.slug}`} className="work-name">
-                  {f.name}
+                  <LiveType weight={[700, 800]} width={[75, 95]}>
+                    {f.name}
+                  </LiveType>
                 </h3>
                 <p className="work-pitch">{f.pitch}</p>
                 <dl className="facts">
