@@ -15,6 +15,15 @@ const MIN_FIT = 0.74;
 /** One wheel gesture moves one screen; the rest of its momentum is ignored. */
 const LOCK_MS = 620;
 
+/** The screen the visitor last stood on, so Back from a case study returns there. */
+let lastScreen = 0;
+/** When the visitor last pressed Back or Forward; a click after that cancels it. */
+let poppedAt = -Infinity;
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => (poppedAt = performance.now()));
+  window.addEventListener('click', () => (poppedAt = -Infinity), true);
+}
+
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
@@ -90,6 +99,11 @@ export default function Deck({ screens, children }: Props) {
     let drag = 0;
     const wanted = () => Math.min(last, Math.max(0, window.scrollY / unit() + drag));
 
+    if (performance.now() - poppedAt < 5000 && wanted() < 0.5) {
+      window.scrollTo({ top: lastScreen * unit(), behavior: 'instant' as ScrollBehavior });
+    }
+    poppedAt = -Infinity;
+
     let cur = wanted();
     let vel = 0;
     let raf = 0;
@@ -149,6 +163,8 @@ export default function Deck({ screens, children }: Props) {
 
     const onScroll = () => {
       const goal = wanted();
+      // Leaving for another page also scrolls to the top; that isn't a screen change.
+      if (window.location.pathname === '/') lastScreen = Math.round(goal);
       if (performance.now() - born < 350) {
         // The browser is still restoring where the visitor was. Just be there.
         cur = goal;
