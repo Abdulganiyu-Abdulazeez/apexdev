@@ -10,13 +10,7 @@ import { flagship, getProject, hostOf, isInDevelopment, liveSite, repoLink, scre
 export default function SelectedWork() {
   return (
     <div id="work">
-      <SceneZone scene="quiet" className="gutter section-head">
-        <h2 className="section-title">Selected work</h2>
-        <p className="section-lede">
-          Six products, each with a world built from what it does. Scroll slowly; the background changes with them.
-        </p>
-      </SceneZone>
-
+      <h2 className="sr-only">Selected work</h2>
       {flagship.map((f, index) => {
         const p = getProject(f.slug);
         if (!p) return null;
