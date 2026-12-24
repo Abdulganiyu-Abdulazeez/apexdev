@@ -964,13 +964,14 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/mirror-me',
     liveUrl: 'https://askmirror.vercel.app',
     architectureSnippet: {
-      filename: 'services/feedback.ts',
+      filename: 'backend/src/middleware/rateLimiter.ts',
       language: 'typescript',
-      code: `export async function submitAnonymousFeedback(linkHash: string, message: string) {
-  return await db.feedback.create({
-    data: { linkHash, message, createdAt: new Date() }
-  });
-}`,
+      code: `export const submissionLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 minutes
+  max: 20, // Limit each IP to 20 submissions per 10 minutes
+  standardHeaders: true,
+  legacyHeaders: false,
+});`,
     },
   },
   {
