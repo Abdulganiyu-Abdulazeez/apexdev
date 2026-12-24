@@ -36,6 +36,6 @@ export default function Hero() {
           touch="Swipe up. Every project has a world of its own."
         />
       </div>
-    </SceneZone>
+    </Screen>
   );
 }
