@@ -21,6 +21,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Projects that aren't listed in work.ts have no page.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return readingOrder.map((slug) => ({ slug }));
 }
