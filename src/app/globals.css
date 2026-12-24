@@ -389,7 +389,7 @@ body {
 }
 .hero-intro {
   max-width: 36ch;
-  margin-bottom: 2.25rem;
+  margin-bottom: clamp(1.1rem, 3svh, 2.25rem);
   font-family: var(--font-text), Georgia, serif;
   font-size: clamp(1.15rem, 1.6vw, 1.4rem);
   line-height: 1.5;
