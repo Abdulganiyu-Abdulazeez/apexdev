@@ -942,16 +942,21 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     myRole: 'Creator: the React app, the Express API and the Supabase schema.',
     architecturePoints: [
       {
-        title: 'Anonymous Link Engine',
+        title: 'Text or voice, straight from the browser',
         detail:
-          'Generated secure, unique hash links for sharing across social channels.',
-        techHighlight: 'Next.js App Router + Crypto Hashes',
+          'Friends can type a reply or record a voice note, listen back and record it again before sending. Nothing to install and no sign-up.',
+        techHighlight: 'MediaRecorder, Supabase Storage',
       },
       {
-        title: 'Real-Time Response Feed',
+        title: 'Private by rule, not by promise',
         detail:
-          'Streamlined incoming feedback notifications directly to the user dashboard.',
-        techHighlight: 'Tailwind CSS + Server Actions',
+          'Row-level security lets anyone leave a message on a link that exists, and stops anyone else from reading what was sent.',
+        techHighlight: 'Supabase, row-level security',
+      },
+      {
+        title: 'Open, but not to spam',
+        detail: 'Replies need no account, so the API limits how many can come from one address in ten minutes.',
+        techHighlight: 'Express, rate limiting',
       },
     ],
     metrics: [
