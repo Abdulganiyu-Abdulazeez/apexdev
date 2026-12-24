@@ -12,8 +12,13 @@ export default function Contact() {
       <p className="section-lede">If you are hiring, or have a product that needs a frontend people remember, write to me.</p>
 
       <a href={`mailto:${contact.email}`} className="contact-email" data-cursor="Write">
-        {user}
-        <wbr />@{domain}
+        <LiveType weight={[650, 800]} width={[78, 88]} reach={1.6}>
+          {user}
+        </LiveType>
+        <wbr />
+        <LiveType weight={[650, 800]} width={[78, 88]} reach={1.6}>
+          {`@${domain}`}
+        </LiveType>
       </a>
 
       <div className="contact-row">
