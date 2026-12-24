@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SetScene from '@/components/site/SetScene';
 import Hint from '@/components/site/Hint';
+import MorphLink from '@/components/site/MorphLink';
+import Tilt from '@/components/site/Tilt';
 import {
   getFlagship,
   getProject,
@@ -19,6 +20,9 @@ import {
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+// Projects that aren't listed in work.ts have no page.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return readingOrder.map((slug) => ({ slug }));
@@ -56,14 +60,14 @@ export default async function ProjectPage({ params }: Props) {
   const next = getProject(nextSlug);
 
   return (
-    <article className="case" style={{ ['--accent' as string]: accent }}>
+    <article className="case" data-scene={scene} style={{ ['--accent' as string]: accent }}>
       <SetScene scene={scene} accent={accent} />
 
       <header className="case-head gutter">
-        <Link href="/#work" className="link-quiet case-back">
+        <MorphLink href="/#work" className="link-quiet case-back">
           All work
-        </Link>
-        <h1 className="case-title">{flagship?.name ?? project.title}</h1>
+        </MorphLink>
+        <h1 className="case-title" data-morph-target>{flagship?.name ?? project.title}</h1>
         <p className="case-summary">{flagship?.pitch ?? project.summary}</p>
 
         <dl className="facts case-facts">
@@ -147,9 +151,11 @@ export default async function ProjectPage({ params }: Props) {
             </h2>
             <div className="gallery">
               {shots.slice(1).map((src) => (
-                <div key={src} className="case-shot-frame">
-                  <Image src={src} alt={`${project.title} screenshot`} fill sizes="(min-width: 1024px) 50vw, 92vw" />
-                </div>
+                <Tilt key={src} max={6}>
+                  <div className="case-shot-frame">
+                    <Image src={src} alt={`${project.title} screenshot`} fill sizes="(min-width: 1024px) 50vw, 92vw" />
+                  </div>
+                </Tilt>
               ))}
             </div>
           </section>
@@ -158,10 +164,10 @@ export default async function ProjectPage({ params }: Props) {
 
       {next && (
         <nav aria-label="Next case study" className="gutter case-next">
-          <Link href={`/projects/${next.slug}`} data-cursor="Next">
+          <MorphLink href={`/projects/${next.slug}`} morph="next-title" data-cursor="Next">
             <span className="case-next-label">Next</span>
-            <span className="case-next-title">{getFlagship(next.slug)?.name ?? next.title}</span>
-          </Link>
+            <span id="next-title" className="case-next-title">{getFlagship(next.slug)?.name ?? next.title}</span>
+          </MorphLink>
         </nav>
       )}
     </article>

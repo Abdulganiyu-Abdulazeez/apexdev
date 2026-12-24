@@ -69,6 +69,79 @@ export const telemetryMetrics: TelemetryMetric[] = [
 
 export const showcaseProjects: ProjectItem[] = [
   {
+    id: '17',
+    slug: 'eventic',
+    codeNumber: '17',
+    title: 'Eventic',
+    subtitle: 'Event Websites, Gift Registries and Matching Outfits',
+    genre: 'Events & Payments',
+    actionLabel: 'Visit Website',
+    category: 'LIVE',
+    projectType: 'LIVE',
+    engine: 'NEXT.JS 16 / SUPABASE / PAYSTACK',
+    status: 'PRODUCTION',
+    accentColor: '#e8894a',
+    previewImage: '/images/projects/eventic.jpg',
+    screenshots: [
+      '/images/projects/eventic.jpg',
+      '/images/projects/eventic-birthday.jpg',
+      '/images/projects/eventic-curtain.jpg',
+    ],
+    summary:
+      'A platform that gives every wedding, birthday or naming ceremony its own website. Guests book seats, pledge gifts, send cash and order matching outfits from one link, without an account.',
+    challenge:
+      'Nigerian celebrations run on WhatsApp groups: who is coming, who has paid for aso ebi, which gifts are taken. Eventic had to put all of that behind one link, move real money without losing a payment to a bad connection, and still look like each family’s own event.',
+    myRole:
+      'Full stack: the guest sites, the host dashboard, the admin console, the Supabase schema and the Paystack payments.',
+    architecturePoints: [
+      {
+        title: 'Two colours in, a whole theme out',
+        detail:
+          'Hosts pick the two colours of their event. A theme engine derives every surface, border and text shade from them, checking contrast as it goes, for both the guest site and the host dashboard.',
+        techHighlight: 'TypeScript, WCAG contrast ratios',
+      },
+      {
+        title: 'Payments that survive a dropped connection',
+        detail:
+          'Every checkout is recorded before the redirect to Paystack. The callback, the signed webhook and a reconcile step all lead to the same verification, so closing the tab at the wrong moment doesn’t lose a paid event.',
+        techHighlight: 'Paystack, signed webhooks, retries',
+      },
+      {
+        title: 'Guests never sign in',
+        detail:
+          'Guests RSVP, get a check-in code, pledge a wishlist item, add an off-list gift with a photo, or send cash, straight from the event page.',
+        techHighlight: 'Next.js App Router, route handlers',
+      },
+      {
+        title: 'Billing rules in the database',
+        detail:
+          'Postgres triggers stop a host account from creating a paid event or changing its plan directly. Only the server, after a verified payment, can write those fields.',
+        techHighlight: 'Supabase, row-level security, triggers',
+      },
+    ],
+    metrics: [],
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Paystack', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/Eventic',
+    liveUrl: 'https://useeventic.vercel.app',
+    architectureSnippet: {
+      filename: 'src/lib/theme-engine.ts',
+      language: 'typescript',
+      code: `function contrastRatio(hex1: string, hex2: string): number {
+  const l1 = relativeLuminance(hex1);
+  const l2 = relativeLuminance(hex2);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function pickReadableText(bgHex: string, darkInk: string): string {
+  const whiteRatio = contrastRatio(bgHex, "#FFFFFF");
+  const darkRatio = contrastRatio(bgHex, darkInk);
+  return whiteRatio >= darkRatio ? "#FFFFFF" : darkInk;
+}`,
+    },
+  },
+  {
     id: '01',
     slug: 'plugr-engine',
     codeNumber: '01',
@@ -384,7 +457,7 @@ export const showcaseProjects: ProjectItem[] = [
       { label: 'QUIZ COMPLETION', value: '+42%', change: 'INCREASED' },
     ],
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Vite'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Agunwami-Enterprise/aehub-onboarding',
     liveUrl: 'https://aehub-eafa6.web.app/',
     architectureSnippet: {
       filename: 'modules/quiz/grader.ts',
@@ -447,7 +520,7 @@ export const showcaseProjects: ProjectItem[] = [
       { label: 'CHECKOUT', value: '2 STEPS', change: 'STREAMLINED' },
     ],
     tags: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Zustand', 'Vercel'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Agunwami-Enterprise/Trendora-Stores-frontend',
     liveUrl: 'https://trendora-stores.vercel.app/',
     architectureSnippet: {
       filename: 'store/cart.ts',
@@ -507,7 +580,7 @@ export const showcaseProjects: ProjectItem[] = [
       { label: 'TRACK CAPACITY', value: '100% REALTIME', change: 'AUTOMATED' },
     ],
     tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'REST API'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/htc-camp-portal',
     liveUrl: 'https://htc-camp-portal.vercel.app',
     architectureSnippet: {
       filename: 'services/registration.ts',
@@ -527,7 +600,7 @@ export const showcaseProjects: ProjectItem[] = [
     id: '08',
     slug: 'peda-platform',
     codeNumber: '08',
-    title: 'PEDA Agrifood Export Platform',
+    title: 'PEDA',
     subtitle: 'Agrifood Export Enabler & Trade Infrastructure Engine',
     genre: 'Agrifood & Global Trade',
     actionLabel: 'Visit Website →',
@@ -540,7 +613,7 @@ export const showcaseProjects: ProjectItem[] = [
     logoUrl: '/images/projects/peda-logo.webp',
     screenshots: ['/images/projects/peda.png'],
     summary:
-      'Engineered the full-stack web platform for PEDA (Produce Export Development Alliance at peda-lv65.vercel.app), establishing an agrifood export enabler and trade infrastructure engine connecting verified African agricultural producers, aggregators, and exporters to global buyers.',
+      'An agrifood export platform connecting verified African producers, aggregators and exporters with buyers abroad.',
     challenge:
       'Designing an accessible, high-performance trade portal that simplifies cross-border produce trade, verifies international export standards, and streamlines buyer inquiries.',
     myRole:
@@ -594,60 +667,64 @@ export const showcaseProjects: ProjectItem[] = [
     id: '09',
     slug: 'orbit-navigator',
     codeNumber: '09',
-    title: 'Orbit 3D Campus Navigator',
-    subtitle: 'Interactive 3D Multi-Floor Building Pathfinding (In Active Development)',
-    genre: '3D Spatial & Pathfinding',
-    actionLabel: 'View Repository →',
+    title: 'Orbit',
+    subtitle: 'Community Map and Live Navigation for Campuses',
+    genre: 'Maps & Navigation',
+    actionLabel: 'Open the map',
     category: 'ONGOING',
     projectType: 'ONGOING',
-    engine: 'THREE.JS / WEBGL / TYPESCRIPT',
+    engine: 'REACT / MAPLIBRE / DJANGO',
     status: 'ONGOING',
     accentColor: '#38bdf8',
-    previewImage: '/images/projects/orbit.svg',
+    previewImage: '/images/projects/orbit.jpg',
     logoUrl: '/images/projects/orbit.svg',
-    screenshots: ['/images/projects/orbit.svg'],
+    screenshots: ['/images/projects/orbit.jpg'],
     summary:
-      'Interactive 3D indoor map with multi-level floor switching, A* pathfinding between rooms, POI markers, and smooth WebGL rendering.',
+      'A community map for dense places that big maps get wrong, starting with the University of Lagos: local names, walking directions and live location sharing with friends.',
     challenge:
-      'Rendering complex building geometries in mobile web browsers while maintaining 60 FPS.',
+      'Mainstream maps lose you in the last few hundred metres of a campus. Halls go by names that aren’t on the map, footpaths are missing, and finding a friend at an event still takes three phone calls.',
     myRole:
-      'Full-Stack & 3D Developer. Built the Three.js scene, geometry instancing, camera controls, and pathfinding algorithm.',
+      'Full stack: the MapLibre interface, live tracking and route following, the Django API and the WebSocket location channel.',
     architecturePoints: [
       {
-        title: 'Three.js Instanced Geometries',
+        title: 'A campus people recognise',
         detail:
-          'Combined repetitive building elements into instanced meshes to minimize WebGL draw calls.',
-        techHighlight: 'Three.js InstancedMesh',
+          'Forty-five University of Lagos places seeded at their OpenStreetMap positions, on a base map that needs no paid key.',
+        techHighlight: 'MapLibre GL JS, OpenStreetMap',
       },
       {
-        title: 'A* 3D Graph Pathfinding',
+        title: 'Directions that follow you',
         detail:
-          'Wrote weighted graph traversal for stairwells and corridors, finding shortest paths in under 5ms.',
-        techHighlight: 'A* Algorithm in TypeScript',
+          'Your position is projected onto the route as you walk, which gives the distance left, the time left, the next turn and how far off the line you are.',
+        techHighlight: 'TypeScript geometry, open routing',
       },
       {
-        title: 'Interactive Floor Controls',
+        title: 'Friends on the same map',
         detail:
-          'Created smooth camera transitions and floor cutaways when switching between building levels.',
-        techHighlight: 'Three.js Camera Lerping',
+          'A token-authenticated WebSocket carries live pins, and an event’s pins only reach the people in that event.',
+        techHighlight: 'Django Channels, Redis',
+      },
+      {
+        title: 'Works without an account',
+        detail:
+          'Guest mode keeps the map, search, live tracking, directions and saved places on the device, with no server behind it.',
+        techHighlight: 'React, Vite, on-device storage',
       },
     ],
-    metrics: [
-      { label: 'FRAMERATE', value: '60 FPS', change: 'SMOOTH' },
-      { label: 'DRAW CALLS', value: '38 CALLS', change: 'OPTIMIZED' },
-      { label: 'PATH COMPUTE', value: '< 5ms', change: 'FAST' },
-    ],
-    tags: ['Three.js', 'WebGL', 'TypeScript', 'Algorithms', 'HTML5 Canvas'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    metrics: [],
+    tags: ['React 19', 'TypeScript', 'MapLibre', 'OpenStreetMap', 'Django', 'WebSockets'],
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/orbit',
+    liveUrl: 'https://orbitlocalmap.vercel.app',
     architectureSnippet: {
-      filename: 'pathfinding/astar.ts',
+      filename: 'frontend/src/utils/route.ts',
       language: 'typescript',
-      code: `export function findShortestPath(startNode: Node, endNode: Node, graph: NodeGraph): Node[] {
-  const openSet: Node[] = [startNode];
-  const cameFrom = new Map<string, Node>();
-  return reconstructPath(cameFrom, endNode);
-}`,
+      code: `const { offM, alongM, totalM } = project(coords, at);
+const remainingM = Math.max(0, totalM - alongM);
+const stepAlong = route.steps.map(
+  ({ coordinate: [lng, lat] }) => project(coords, { lat, lng }).alongM,
+);
+const upcoming = stepAlong.findIndex((m) => m > alongM + AT_TURN_M);
+const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     },
   },
   {
@@ -760,7 +837,7 @@ export const showcaseProjects: ProjectItem[] = [
     ],
     tags: ['React', 'TypeScript', 'Canvas API', 'Algorithms', 'Vercel'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://algo-visualizer-apex.vercel.app',
+    liveUrl: '',
     architectureSnippet: {
       filename: 'engine/visualizer.ts',
       language: 'typescript',
@@ -826,7 +903,7 @@ export const showcaseProjects: ProjectItem[] = [
     ],
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Markdown', 'Vercel'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://devmatrix-notes.vercel.app',
+    liveUrl: '',
     architectureSnippet: {
       filename: 'hooks/useScratchpad.ts',
       language: 'typescript',
@@ -845,112 +922,103 @@ export const showcaseProjects: ProjectItem[] = [
   },
   {
     id: '13',
-    slug: 'mirror-me',
+    slug: 'askmirror',
     codeNumber: '13',
-    title: 'Mirror Me',
-    subtitle: 'Anonymous Messages & Self-Review Platform',
+    title: 'AskMirror',
+    subtitle: 'Anonymous Messages and Voice Notes',
     genre: 'Social & Anonymous Feedback',
-    actionLabel: 'Visit Website →',
+    actionLabel: 'Visit Website',
     category: 'SIDE_PROJECT',
     projectType: 'SIDE_PROJECT',
-    engine: 'NEXT.JS / TYPESCRIPT / TAILWIND CSS',
-    status: 'ONGOING',
-    accentColor: '#a855f7',
-    previewImage: '/images/projects/mirror-me.png',
-    logoUrl: '/images/projects/mirror-me-logo.svg',
-    screenshots: ['/images/projects/mirror-me.png'],
+    engine: 'REACT / EXPRESS / SUPABASE',
+    status: 'LIVE',
+    accentColor: '#8b8cf8',
+    previewImage: '/images/projects/askmirror.jpg',
+    screenshots: ['/images/projects/askmirror.jpg'],
     summary:
-      'An ongoing web application solution for receiving anonymous messages, constructive feedback, and candid self-reviews from friends and colleagues.',
+      'Share one link and get honest, anonymous messages and voice notes from anyone. The people who reply never need an account.',
     challenge:
-      'Ensuring complete sender anonymity while maintaining a seamless link-sharing experience and real-time message delivery.',
-    myRole:
-      'Creator & Full-Stack Developer. Built the feedback link generator, anonymous submission flow, and user dashboard.',
+      'People are only honest when they are sure nobody will know it was them, and only reply when it takes a few seconds. The reply page had to ask for nothing, and still keep spam and strangers’ eyes out.',
+    myRole: 'Creator: the React app, the Express API and the Supabase schema.',
     architecturePoints: [
       {
-        title: 'Anonymous Link Engine',
+        title: 'Text or voice, straight from the browser',
         detail:
-          'Generated secure, unique hash links for sharing across social channels.',
-        techHighlight: 'Next.js App Router + Crypto Hashes',
+          'Friends can type a reply or record a voice note, listen back and record it again before sending. Nothing to install and no sign-up.',
+        techHighlight: 'MediaRecorder, Supabase Storage',
       },
       {
-        title: 'Real-Time Response Feed',
+        title: 'Private by rule, not by promise',
         detail:
-          'Streamlined incoming feedback notifications directly to the user dashboard.',
-        techHighlight: 'Tailwind CSS + Server Actions',
+          'Row-level security lets anyone leave a message on a link that exists, and stops anyone else from reading what was sent.',
+        techHighlight: 'Supabase, row-level security',
+      },
+      {
+        title: 'Open, but not to spam',
+        detail: 'Replies need no account, so the API limits how many can come from one address in ten minutes.',
+        techHighlight: 'Express, rate limiting',
       },
     ],
-    metrics: [
-      { label: 'ANONYMITY', value: '100%', change: 'ENCRYPTED' },
-      { label: 'FEEDBACK LATENCY', value: '< 1s', change: 'INSTANT' },
-    ],
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Anonymous Messaging'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://mirror-me-self.vercel.app/',
+    metrics: [],
+    tags: ['React 19', 'TypeScript', 'Vite', 'Express', 'Supabase', 'Gemini API'],
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/mirror-me',
+    liveUrl: 'https://askmirror.vercel.app',
     architectureSnippet: {
-      filename: 'services/feedback.ts',
+      filename: 'backend/src/middleware/rateLimiter.ts',
       language: 'typescript',
-      code: `export async function submitAnonymousFeedback(linkHash: string, message: string) {
-  return await db.feedback.create({
-    data: { linkHash, message, createdAt: new Date() }
-  });
-}`,
+      code: `export const submissionLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 minutes
+  max: 20, // Limit each IP to 20 submissions per 10 minutes
+  standardHeaders: true,
+  legacyHeaders: false,
+});`,
     },
   },
   {
     id: '14',
-    slug: 'advice-generator-app',
+    slug: 'hansha',
     codeNumber: '14',
-    title: 'Advice Generator App',
-    subtitle: 'Random Wisdom Dispenser powered by Advice Slip API',
-    genre: 'Interactive Utility & API Integration',
-    actionLabel: 'Visit Website →',
+    title: 'Hansha',
+    subtitle: 'A Verse, Quote or Proverb on Your Home Screen',
+    genre: 'Android Widget',
+    actionLabel: 'Visit Website',
     category: 'SIDE_PROJECT',
     projectType: 'SIDE_PROJECT',
-    engine: 'REACT / TYPESCRIPT / REST API',
+    engine: 'KOTLIN / VUE 3 / VITE',
     status: 'SIDE_PROJECT',
     accentColor: '#52ffa8',
-    previewImage: '/images/projects/advice-generator-app.png',
-    logoUrl: '/images/projects/advice-generator-logo.svg',
-    screenshots: ['/images/projects/advice-generator-app.png'],
+    previewImage: '/images/projects/hansha.jpg',
+    screenshots: ['/images/projects/hansha.jpg'],
     summary:
-      'A clean, responsive advice generator web application built as a Frontend Mentor challenge that fetches random wisdom quotes on demand.',
+      'An Android home-screen card that shows a Bible verse, a Qur’an ayah, a quote or a proverb, and turns to a new one every two minutes. It began as a Frontend Mentor advice generator.',
     challenge:
-      'Designing a smooth dice-roll interaction with API request throttling to prevent rapid re-query spam.',
-    myRole:
-      'Creator & Developer. Implemented pixel-perfect layout, dice trigger animation, and asynchronous API data fetching.',
+      'A card that changes every two minutes would normally keep waking the phone. This one had to turn on time, match what the app shows, and cost the battery nothing.',
+    myRole: 'Creator: the Kotlin app and widget, and the Vue landing page.',
     architecturePoints: [
       {
-        title: 'Dice Trigger Animation',
+        title: 'The launcher does the turning',
         detail:
-          'Created CSS keyframe rotations and loading states during API fetch cycles.',
-        techHighlight: 'React State + CSS Animations',
+          'The widget is a flipper view on a two-minute interval, so the home screen turns the card itself and the app never wakes the phone for it.',
+        techHighlight: 'Kotlin, AdapterViewFlipper',
       },
       {
-        title: 'Throttled API Hook',
+        title: 'One clock for the app and the card',
         detail:
-          'Protected the Advice Slip REST API endpoint against rapid click spamming.',
-        techHighlight: 'Custom Fetch Hook',
+          'Each saved reflection belongs to a two-minute slot of the clock, so the app always opens on the same words the card is showing.',
+        techHighlight: 'Slot index from system time',
       },
     ],
-    metrics: [
-      { label: 'FETCH LATENCY', value: '< 200ms', change: 'FAST' },
-      { label: 'LIGHTHOUSE', value: '100/100', change: 'PERFECT' },
-    ],
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'REST API', 'Vercel'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://advice-generator-app-by-azedkode.vercel.app/',
+    metrics: [],
+    tags: ['Kotlin', 'Android', 'Vue 3', 'Vite', 'Supabase'],
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/hansha',
+    liveUrl: 'https://advice-generator-app-by-azedkode.vercel.app',
     architectureSnippet: {
-      filename: 'hooks/useAdvice.ts',
-      language: 'typescript',
-      code: `export function useAdvice() {
-  const [advice, setAdvice] = useState<Advice | null>(null);
-  const fetchAdvice = async () => {
-    const res = await fetch("https://api.adviceslip.com/advice");
-    const data = await res.json();
-    setAdvice(data.slip);
-  };
-  return { advice, fetchAdvice };
-}`,
+      filename: 'android/app/src/main/java/app/hansha/Store.kt',
+      language: 'kotlin',
+      code: `const val ROTATE_MS = 2 * 60 * 1000L
+
+fun slotIndex(size: Int, now: Long = System.currentTimeMillis()): Int =
+    if (size == 0) 0 else ((now / ROTATE_MS) % size).toInt()`,
     },
   },
   {
@@ -994,7 +1062,7 @@ export const showcaseProjects: ProjectItem[] = [
       { label: 'STATE EVALUATION', value: '< 1ms', change: 'INSTANT' },
     ],
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Game Logic'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/rock-paper-scissors',
     liveUrl: 'https://rock-paper-scissors-by-azedcode.vercel.app/',
     architectureSnippet: {
       filename: 'game/engine.ts',
@@ -1048,7 +1116,7 @@ export const showcaseProjects: ProjectItem[] = [
     ],
     tags: ['Next.js', 'TypeScript', 'Gemini AI', 'Tailwind CSS', 'EdTech'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    liveUrl: 'https://v0-ui-for-luminar.vercel.app',
     architectureSnippet: {
       filename: 'services/tutor.ts',
       language: 'typescript',

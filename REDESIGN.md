@@ -1,6 +1,25 @@
+# Peak design update
+
+- **Address:** `site.url` is now https://apexdev20.vercel.app.
+- **Major projects**, in order: Trendora, AEHub, Recova, Orbit, Eventic, Plugr. Everything else is one "Other projects" list. Both are set in `src/data/work.ts`; a project not listed there has no page.
+- **AEHub** has its own world, a deck of quiz cards (`deck.ts`). PEDA keeps its field on its own page.
+- **Eventic** has its own world (`src/world/scenes/curtain.ts`). Clicking cycles through colour pairs from Eventic's own theme engine.
+- **Orbit** now describes the campus map in its repo, with a new world (`campus.ts`). The old building world (`floors.ts`) is the 404 page.
+- **AskMirror** is the new name for Mirror Me.
+- **Hansha** replaces the advice generator it grew out of; the old URL redirects.
+- **Tab pill glide** (`Glide.tsx`): the nav and project dock share it.
+- **Live type** (`LiveType.tsx`), **tilt** (`Tilt.tsx`), **magnetic buttons** (`Magnetism.tsx`), **title morphs** (`MorphLink.tsx`), row previews (`WorkIndex.tsx`).
+- **World engine:** the camera flies through scene changes and leans against the scroll.
+- Fonts are self-hosted in `src/fonts`, so builds don't need Google Fonts.
+- All motion is off under reduced motion. No new runtime dependencies.
+
+Links live in `src/data/portfolioData.ts` (`githubUrl`, `liveUrl`). A repo link shows only when it points at a repo rather than a profile.
+
+---
+
 # Redesign notes
 
-These changes are uncommitted in your working tree. To put them on their own branch and keep `main` untouched:
+These changes were first left uncommitted in the working tree. To put them on their own branch and keep `main` untouched:
 
 ```bash
 git switch -c redesign

@@ -1,8 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import SceneZone from './SceneZone';
 import Hint from './Hint';
-import { flagship, getProject, hostOf, isInDevelopment, liveSite, screenshotsOf } from '@/data/work';
+import MorphLink from './MorphLink';
+import ProjectDock from './ProjectDock';
+import Tilt from './Tilt';
+import { flagship, getProject, hostOf, isInDevelopment, liveSite, repoLink, screenshotsOf } from '@/data/work';
 
 export default function SelectedWork() {
   return (
@@ -10,7 +12,7 @@ export default function SelectedWork() {
       <SceneZone scene="quiet" className="gutter section-head">
         <h2 className="section-title">Selected work</h2>
         <p className="section-lede">
-          Five products, each with a world built from what it does. Scroll slowly; the background changes with them.
+          Six products, each with a world built from what it does. Scroll slowly; the background changes with them.
         </p>
       </SceneZone>
 
@@ -19,8 +21,9 @@ export default function SelectedWork() {
         if (!p) return null;
         const shot = screenshotsOf(p)[0];
         const live = liveSite(p);
+        const repo = repoLink(p);
         return (
-          <SceneZone key={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
+          <SceneZone key={f.slug} id={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
             <article
               className="work-grid"
               style={{ ['--accent' as string]: p.accentColor ?? '#ECE8DF' }}
@@ -44,12 +47,22 @@ export default function SelectedWork() {
                   )}
                 </dl>
                 <div className="work-actions">
-                  <Link href={`/projects/${p.slug}`} className="button" data-cursor="Read">
+                  <MorphLink
+                    href={`/projects/${p.slug}`}
+                    morph={`work-${f.slug}`}
+                    className="button"
+                    data-cursor="Read"
+                  >
                     Read the case study
-                  </Link>
+                  </MorphLink>
                   {live && (
                     <a href={live} target="_blank" rel="noreferrer" className="link-quiet">
                       {hostOf(live)}
+                    </a>
+                  )}
+                  {repo && (
+                    <a href={repo} target="_blank" rel="noreferrer" className="link-quiet">
+                      Code
                     </a>
                   )}
                 </div>
@@ -57,26 +70,33 @@ export default function SelectedWork() {
               </div>
 
               {shot && (
-                <Link
-                  href={`/projects/${p.slug}`}
-                  className="work-shot"
-                  data-cursor="Open"
-                  aria-label={`${f.name} case study`}
-                  tabIndex={-1}
-                >
-                  <Image
-                    src={shot}
-                    alt={`${f.name} home page`}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, 92vw"
-                    priority={index === 0}
-                  />
-                </Link>
+                <Tilt className="work-shot-place">
+                  <MorphLink
+                    href={`/projects/${p.slug}`}
+                    morph={`work-${f.slug}`}
+                    className="work-shot"
+                    data-cursor="Open"
+                    aria-label={`${f.name} case study`}
+                    tabIndex={-1}
+                  >
+                    <Image
+                      src={shot}
+                      alt={`${f.name} home page`}
+                      fill
+                      sizes="(min-width: 1024px) 30vw, 92vw"
+                      priority={index === 0}
+                    />
+                  </MorphLink>
+                </Tilt>
               )}
             </article>
           </SceneZone>
         );
       })}
+
+      <ProjectDock
+        items={flagship.map((f) => ({ slug: f.slug, name: f.name, color: getProject(f.slug)?.accentColor ?? '#ECE8DF' }))}
+      />
     </div>
   );
 }

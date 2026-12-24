@@ -4,6 +4,7 @@ import WorkIndex from '@/components/site/WorkIndex';
 import About from '@/components/site/About';
 import Contact from '@/components/site/Contact';
 import SceneZone from '@/components/site/SceneZone';
+import { otherRows } from '@/data/work';
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
       <Hero />
       <SelectedWork />
       <SceneZone scene="quiet" className="calm">
-        <WorkIndex />
+        <WorkIndex items={otherRows} />
         <About />
         <Contact />
       </SceneZone>

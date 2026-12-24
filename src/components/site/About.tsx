@@ -24,7 +24,7 @@ export default function About() {
         <div className="prose">
           <p>
             For the last three years I have been building for teams in Lagos: a service marketplace, a recovery
-            platform, an export portal, learning platforms and an online store. Most of my work is frontend in
+            platform, an event platform, an export portal, learning platforms and an online store. Most of my work is frontend in
             Next.js, React and TypeScript. When a feature needs it, I go down the stack into Django, Node and
             PostgreSQL.
           </p>

@@ -6,6 +6,9 @@ import { createField } from './scenes/field';
 import { createPulse } from './scenes/pulse';
 import { createBoxes } from './scenes/boxes';
 import { createFloors } from './scenes/floors';
+import { createCurtain } from './scenes/curtain';
+import { createCampus } from './scenes/campus';
+import { createDeck } from './scenes/deck';
 import type { FrameContext, LayerOptions, PointerState, SceneKey, WorldLayer } from './types';
 
 const factories: Record<SceneKey, (o: LayerOptions) => WorldLayer> = {
@@ -17,6 +20,9 @@ const factories: Record<SceneKey, (o: LayerOptions) => WorldLayer> = {
   pulse: createPulse,
   boxes: createBoxes,
   floors: createFloors,
+  curtain: createCurtain,
+  campus: createCampus,
+  deck: createDeck,
 };
 
 interface Slot {
@@ -24,14 +30,20 @@ interface Slot {
   layer: WorldLayer;
   opacity: number;
   target: number;
+  /** Camera zoom: worlds arrive from a distance and leave past the viewer. */
+  zoom: number;
 }
 
 const INTERACTIVE = 'a, button, input, textarea, select, label, summary, [role="button"], [data-no-world]';
 
+const ARRIVE = 0.8;
+const LEAVE = 1.5;
+
 /**
  * One WebGL context for the whole site. It lives in the root layout, so it
  * survives route changes, and crossfades between worlds when a page or a
- * scroll position asks for a different one.
+ * scroll position asks for a different one. The camera flies through the change,
+ * and the world leans a little against the scroll so it feels like it has weight.
  */
 export function createWorld(container: HTMLElement) {
   let renderer: THREE.WebGLRenderer;
@@ -106,7 +118,7 @@ export function createWorld(container: HTMLElement) {
     } else {
       const layer = factories[key]({ accent, quality, pixelRatio });
       layer.resize(width, height, pixelRatio);
-      slots.push({ id, layer, opacity: 0, target: 1 });
+      slots.push({ id, layer, opacity: 0, target: 1, zoom: ARRIVE });
     }
     // Never keep more than three worlds alive while scrolling fast.
     while (slots.length > 3) slots.shift()!.layer.dispose();
@@ -186,6 +198,14 @@ export function createWorld(container: HTMLElement) {
   let raf = 0;
   let last = performance.now();
   let hint: string | null = null;
+  let lastScroll = window.scrollY;
+  let lean = 0;
+
+  const fly = (camera: THREE.Camera, zoom: number, offset: number) => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) return;
+    camera.zoom = zoom;
+    camera.setViewOffset(width, height, 0, offset, width, height);
+  };
 
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
@@ -197,11 +217,18 @@ export function createWorld(container: HTMLElement) {
     pointer.speed += (rawSpeed - pointer.speed) * (1 - Math.exp(-dt * 10));
     pointer.activity *= Math.exp(-dt * 0.7);
 
+    const scrolled = window.scrollY - lastScroll;
+    lastScroll = window.scrollY;
+    // Jumps (anchor links, route changes) are not momentum.
+    const push = Math.abs(scrolled) > height ? 0 : THREE.MathUtils.clamp((scrolled / Math.max(dt, 0.008)) * 0.05, -90, 90);
+    lean += (push - lean) * (1 - Math.exp(-dt * 5));
+
     let fading = false;
     for (const s of slots) {
       s.opacity += (s.target - s.opacity) * (1 - Math.exp(-dt * (reducedMotion ? 20 : 2.6)));
       if (Math.abs(s.target - s.opacity) > 0.003) fading = true;
       else s.opacity = s.target;
+      s.zoom += ((s.target ? 1 : LEAVE) - s.zoom) * (1 - Math.exp(-dt * (s.target ? 2.4 : 1.6)));
     }
     for (let i = slots.length - 1; i >= 0; i--) {
       if (slots[i].target === 0 && slots[i].opacity === 0) {
@@ -222,6 +249,7 @@ export function createWorld(container: HTMLElement) {
     renderer.clear();
     for (const s of slots) {
       s.layer.setOpacity(s.opacity);
+      fly(s.layer.camera, reducedMotion ? 1 : s.zoom, reducedMotion ? 0 : lean);
       s.layer.update(ctx);
       renderer.clearDepth();
       renderer.render(s.layer.scene, s.layer.camera);

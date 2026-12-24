@@ -9,7 +9,10 @@ export type SceneKey =
   | 'field'
   | 'pulse'
   | 'boxes'
-  | 'floors';
+  | 'floors'
+  | 'curtain'
+  | 'campus'
+  | 'deck';
 
 export interface PointerState {
   /** Normalised device coords, -1..1 */

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SceneZone from './SceneZone';
 import Hint from './Hint';
+import LiveType from './LiveType';
 import { contact, site } from '@/data/work';
 
 export default function Hero() {
@@ -8,17 +9,17 @@ export default function Hero() {
   return (
     <SceneZone scene="home" id="top" className="hero gutter">
       <p className="hero-intro">
-        Frontend and full-stack engineer in Lagos. I build the web side of real products: a marketplace that books
-        artisans through WhatsApp, a relapse-prevention platform, an agrifood export site.
+        Frontend and full-stack engineer in Lagos. I build the web side of real products: event sites that take
+        gifts and seat bookings, a marketplace that books artisans through WhatsApp, a relapse-prevention platform.
       </p>
 
       <h1 className="hero-name">
-        <span className="hero-line">
-          <span>{first}</span>
-        </span>
-        <span className="hero-line">
-          <span>{last}</span>
-        </span>
+        <LiveType weight={[700, 800]} width={[75, 100]} className="hero-line">
+          {first}
+        </LiveType>{' '}
+        <LiveType weight={[700, 800]} width={[75, 100]} className="hero-line">
+          {last}
+        </LiveType>
       </h1>
 
       <div className="hero-foot">

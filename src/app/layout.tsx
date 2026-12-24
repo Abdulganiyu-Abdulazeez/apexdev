@@ -1,29 +1,35 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Newsreader } from 'next/font/google';
+import localFont from 'next/font/local';
 import World from '@/components/site/World';
 import Cursor from '@/components/site/Cursor';
 import Nav from '@/components/site/Nav';
 import Footer from '@/components/site/Footer';
+import Magnetism from '@/components/site/Magnetism';
+import { MorphListener } from '@/components/site/MorphLink';
 import { site } from '@/data/work';
 import './globals.css';
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  axes: ['wdth', 'opsz'],
+// Self-hosted, so builds and visitors never wait on Google Fonts.
+const display = localFont({
+  src: '../fonts/bricolage-grotesque-latin-standard-normal.woff2',
+  weight: '200 800',
   variable: '--font-display',
   display: 'swap',
+  declarations: [{ prop: 'font-stretch', value: '75% 100%' }],
 });
 
-const text = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
+const text = localFont({
+  src: [
+    { path: '../fonts/newsreader-latin-wght-normal.woff2', weight: '200 800', style: 'normal' },
+    { path: '../fonts/newsreader-latin-wght-italic.woff2', weight: '200 800', style: 'italic' },
+  ],
   variable: '--font-text',
   display: 'swap',
 });
 
 const name = site.fullName.join(' ');
 const description =
-  'Frontend and full-stack engineer in Lagos. Case studies of Plugr, Recova, PEDA, Trendora and Orbit, each with its own interactive WebGL world.';
+  'Frontend and full-stack engineer in Lagos. Case studies of Trendora, AEHub, Recova, Orbit, Eventic and Plugr, each with its own interactive WebGL world.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -51,6 +57,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <Cursor />
+        <Magnetism />
+        <MorphListener />
       </body>
     </html>
   );

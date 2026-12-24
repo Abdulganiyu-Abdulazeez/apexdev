@@ -12,7 +12,7 @@ export const site = {
   // Check the order: this is what the hero sets in very large type.
   fullName: ['Abdulganiyu', 'Abdulazeez'] as const,
   brand: 'apexdev',
-  url: 'https://apexdev-nine.vercel.app',
+  url: 'https://apexdev20.vercel.app',
   repo: 'https://github.com/Abdulganiyu-Abdulazeez/apexdev',
 };
 
@@ -32,13 +32,22 @@ export interface Flagship {
 
 export const flagship: Flagship[] = [
   {
-    slug: 'plugr-engine',
-    name: 'Plugr',
-    scene: 'network',
-    pitch: 'A marketplace for finding verified local artisans, where booking happens in WhatsApp and the web stays in sync.',
-    role: 'Full stack: the Next.js app, artisan profiles, the database and the WhatsApp Cloud API webhooks.',
-    hint: 'Move to send booking requests through the network. Click to send a big one.',
-    touchHint: 'Tap to send a booking request through the network.',
+    slug: 'trendora-stores',
+    name: 'Trendora',
+    scene: 'boxes',
+    pitch: 'An online store with instant product filtering and a cart that survives a refresh.',
+    role: 'Frontend: product layout, variant selector, the Zustand cart store and checkout.',
+    hint: 'Grab a box and throw it.',
+    touchHint: 'Tap a box to knock it away.',
+  },
+  {
+    slug: 'aehub-platform',
+    name: 'AEHub',
+    scene: 'deck',
+    pitch: 'A learning community where people pick up practical tech skills, take quizzes and look for jobs.',
+    role: 'Frontend and full stack: the interface, lesson progress, the quizzes and the jobs board.',
+    hint: 'Move across the cards to answer them. Click to turn the whole deck.',
+    touchHint: 'Tap to turn the whole deck.',
   },
   {
     slug: 'recova-health',
@@ -50,49 +59,42 @@ export const flagship: Flagship[] = [
     touchHint: 'Swipe fast and the pulse quickens.',
   },
   {
-    slug: 'peda-platform',
-    name: 'PEDA',
-    scene: 'field',
-    pitch: 'An agrifood export platform connecting verified African producers, aggregators and exporters with buyers abroad.',
-    role: 'Full stack: the Next.js 15 app, export track pipelines and the trade programme pages.',
-    hint: 'Your cursor is the wind.',
-    touchHint: 'Drag across the field to part it.',
-  },
-  {
-    slug: 'trendora-stores',
-    name: 'Trendora',
-    scene: 'boxes',
-    pitch: 'An online store with instant product filtering and a cart that survives a refresh.',
-    role: 'Frontend: product layout, variant selector, the Zustand cart store and checkout.',
-    hint: 'Grab a box and throw it.',
-    touchHint: 'Tap a box to knock it away.',
-  },
-  {
     slug: 'orbit-navigator',
     name: 'Orbit',
-    scene: 'floors',
-    pitch: 'A 3D indoor map that routes you between rooms across floors, in the browser. In development.',
-    role: 'Everything: the Three.js scene, instanced geometry, camera controls and the pathfinding.',
-    hint: 'Point at a room on the top floor. The route follows.',
-    touchHint: 'Touch a room on the top floor to route there.',
+    scene: 'campus',
+    pitch: 'A community map for campuses that big maps get wrong, with local names, walking routes and friends live on the map.',
+    role: 'Full stack: the MapLibre interface, live route following, the Django API and the location WebSocket.',
+    hint: 'Point anywhere on campus. The route follows, and so do your friends.',
+    touchHint: 'Touch the campus to route there.',
+  },
+  {
+    slug: 'eventic',
+    name: 'Eventic',
+    scene: 'curtain',
+    pitch: 'One link for the whole celebration: guests book seats, pledge gifts, send cash and order matching outfits.',
+    role: 'Full stack: the guest sites, the host dashboard, the Supabase schema and the Paystack payments.',
+    hint: 'Move to part the curtain. Click to dress it in two new colours.',
+    touchHint: 'Tap the curtain to dress it in two new colours.',
+  },
+  {
+    slug: 'plugr-engine',
+    name: 'Plugr',
+    scene: 'network',
+    pitch: 'A marketplace for finding verified local artisans, where booking happens in WhatsApp and the web stays in sync.',
+    role: 'Full stack: the Next.js app, artisan profiles, the database and the WhatsApp Cloud API webhooks.',
+    hint: 'Move to send booking requests through the network. Click to send a big one.',
+    touchHint: 'Tap to send a booking request through the network.',
   },
 ];
 
-export const moreWork: Array<{ slug: string; line: string }> = [
+export const otherProjects: Array<{ slug: string; line: string }> = [
   { slug: 'dervac-hub', line: 'Website and course portal for a Lagos tech training hub.' },
-  { slug: 'aehub-platform', line: 'Learning community with lessons, quizzes and a jobs board.' },
-  { slug: 'htc-camp-portal', line: 'Registration and cohort management for a tech bootcamp.' },
   { slug: 'ictopia', line: 'Competition platform for student tech teams.' },
-  { slug: 'sheltersense-ai', line: 'Checks rental listings and leases for scam signs. In development.' },
+  { slug: 'peda-platform', line: 'Agrifood export platform linking African producers to buyers abroad.' },
+  { slug: 'hansha', line: 'A verse, quote or proverb on your Android home screen.' },
+  { slug: 'htc-camp-portal', line: 'Registration and cohort management for a tech bootcamp.' },
   { slug: 'luminar-ai', line: 'An AI tutor with virtual labs. In development.' },
-];
-
-export const lab: Array<{ slug: string; line: string }> = [
-  { slug: 'algo-visualizer', line: 'Sorting and pathfinding, step by step.' },
-  { slug: 'dev-matrix-notes', line: 'A keyboard-first markdown scratchpad.' },
-  { slug: 'mirror-me', line: 'Anonymous feedback links.' },
-  { slug: 'advice-generator-app', line: 'Frontend Mentor challenge.' },
-  { slug: 'rock-paper-scissors-app', line: 'Frontend Mentor challenge.' },
+  { slug: 'askmirror', line: 'Honest, anonymous messages and voice notes from one link.' },
 ];
 
 export function getProject(slug: string): ProjectItem | undefined {
@@ -104,11 +106,12 @@ export function getFlagship(slug: string) {
 }
 
 /** The order case studies are read in, for next/previous links. */
-export const readingOrder = [...flagship.map((f) => f.slug), ...moreWork.map((m) => m.slug), ...lab.map((l) => l.slug)];
+export const readingOrder = [...flagship.map((f) => f.slug), ...otherProjects.map((o) => o.slug)];
 
 export function sceneFor(project: ProjectItem): { scene: SceneKey; accent: string } {
-  const f = getFlagship(project.slug);
-  return { scene: f ? f.scene : 'drift', accent: project.accentColor ?? '#ECE8DF' };
+  // PEDA has a world of its own, though it isn't one of the major projects.
+  const own = project.slug === 'peda-platform' ? 'field' : 'drift';
+  return { scene: getFlagship(project.slug)?.scene ?? own, accent: project.accentColor ?? '#ECE8DF' };
 }
 
 /** Only real screenshots. Several projects point at logo SVGs as "screenshots". */
@@ -131,6 +134,21 @@ export function repoLink(project: ProjectItem): string | null {
 export function hostOf(url: string) {
   return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 }
+
+/** Rows for the "Other projects" list. */
+export const otherRows = otherProjects.map(({ slug, line }) => {
+  const p = getProject(slug);
+  if (!p) throw new Error(`No project data for "${slug}"`);
+  return {
+    slug,
+    line,
+    title: p.title,
+    accent: p.accentColor ?? '#ECE8DF',
+    shot: screenshotsOf(p)[0] ?? null,
+    live: liveSite(p),
+    repo: repoLink(p),
+  };
+});
 
 export const isInDevelopment = (p: ProjectItem) => p.projectType === 'ONGOING' || p.status === 'ONGOING';
 

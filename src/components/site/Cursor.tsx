@@ -64,7 +64,15 @@ export default function Cursor() {
       const k = reduced.matches ? 1 : 0.18;
       trail.x += (pos.x - trail.x) * k;
       trail.y += (pos.y - trail.y) * k;
-      if (ring.current) ring.current.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0)`;
+      // The ring stretches along the direction it is being pulled.
+      const dx = pos.x - trail.x;
+      const dy = pos.y - trail.y;
+      const pull = reduced.matches ? 0 : Math.min(0.45, Math.hypot(dx, dy) / 260);
+      if (ring.current) {
+        ring.current.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0)`;
+        ring.current.style.setProperty('--angle', `${Math.atan2(dy, dx)}rad`);
+        ring.current.style.setProperty('--pull', pull.toFixed(3));
+      }
     };
     raf = requestAnimationFrame(tick);
 
