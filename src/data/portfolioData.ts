@@ -1062,7 +1062,7 @@ fun slotIndex(size: Int, now: Long = System.currentTimeMillis()): Int =
       { label: 'STATE EVALUATION', value: '< 1ms', change: 'INSTANT' },
     ],
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Game Logic'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/rock-paper-scissors',
     liveUrl: 'https://rock-paper-scissors-by-azedcode.vercel.app/',
     architectureSnippet: {
       filename: 'game/engine.ts',
