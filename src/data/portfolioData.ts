@@ -69,6 +69,79 @@ export const telemetryMetrics: TelemetryMetric[] = [
 
 export const showcaseProjects: ProjectItem[] = [
   {
+    id: '17',
+    slug: 'eventic',
+    codeNumber: '17',
+    title: 'Eventic',
+    subtitle: 'Event Websites, Gift Registries and Matching Outfits',
+    genre: 'Events & Payments',
+    actionLabel: 'Visit Website',
+    category: 'LIVE',
+    projectType: 'LIVE',
+    engine: 'NEXT.JS 16 / SUPABASE / PAYSTACK',
+    status: 'PRODUCTION',
+    accentColor: '#e8894a',
+    previewImage: '/images/projects/eventic.jpg',
+    screenshots: [
+      '/images/projects/eventic.jpg',
+      '/images/projects/eventic-birthday.jpg',
+      '/images/projects/eventic-curtain.jpg',
+    ],
+    summary:
+      'A platform that gives every wedding, birthday or naming ceremony its own website. Guests book seats, pledge gifts, send cash and order matching outfits from one link, without an account.',
+    challenge:
+      'Nigerian celebrations run on WhatsApp groups: who is coming, who has paid for aso ebi, which gifts are taken. Eventic had to put all of that behind one link, move real money without losing a payment to a bad connection, and still look like each family’s own event.',
+    myRole:
+      'Full stack: the guest sites, the host dashboard, the admin console, the Supabase schema and the Paystack payments.',
+    architecturePoints: [
+      {
+        title: 'Two colours in, a whole theme out',
+        detail:
+          'Hosts pick the two colours of their event. A theme engine derives every surface, border and text shade from them, checking contrast as it goes, for both the guest site and the host dashboard.',
+        techHighlight: 'TypeScript, WCAG contrast ratios',
+      },
+      {
+        title: 'Payments that survive a dropped connection',
+        detail:
+          'Every checkout is recorded before the redirect to Paystack. The callback, the signed webhook and a reconcile step all lead to the same verification, so closing the tab at the wrong moment doesn’t lose a paid event.',
+        techHighlight: 'Paystack, signed webhooks, retries',
+      },
+      {
+        title: 'Guests never sign in',
+        detail:
+          'Guests RSVP, get a check-in code, pledge a wishlist item, add an off-list gift with a photo, or send cash, straight from the event page.',
+        techHighlight: 'Next.js App Router, route handlers',
+      },
+      {
+        title: 'Billing rules in the database',
+        detail:
+          'Postgres triggers stop a host account from creating a paid event or changing its plan directly. Only the server, after a verified payment, can write those fields.',
+        techHighlight: 'Supabase, row-level security, triggers',
+      },
+    ],
+    metrics: [],
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Paystack', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/Eventic',
+    liveUrl: 'https://useeventic.vercel.app',
+    architectureSnippet: {
+      filename: 'src/lib/theme-engine.ts',
+      language: 'typescript',
+      code: `function contrastRatio(hex1: string, hex2: string): number {
+  const l1 = relativeLuminance(hex1);
+  const l2 = relativeLuminance(hex2);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function pickReadableText(bgHex: string, darkInk: string): string {
+  const whiteRatio = contrastRatio(bgHex, "#FFFFFF");
+  const darkRatio = contrastRatio(bgHex, darkInk);
+  return whiteRatio >= darkRatio ? "#FFFFFF" : darkInk;
+}`,
+    },
+  },
+  {
     id: '01',
     slug: 'plugr-engine',
     codeNumber: '01',
