@@ -106,6 +106,7 @@ export default function Deck({ screens, children }: Props) {
         const shown = p > -0.66 && p < 0.62;
         panel.style.visibility = shown ? 'visible' : 'hidden';
         panel.inert = Math.abs(p) > 0.4;
+        panel.toggleAttribute('data-moving', shown && Math.abs(p) > 0.001);
         if (!shown) return;
         panel.style.setProperty('--in', clamp01((p + 0.66) / 0.66).toFixed(4));
         panel.style.setProperty('--out', clamp01(p / 0.62).toFixed(4));
@@ -195,6 +196,7 @@ export default function Deck({ screens, children }: Props) {
       window.removeEventListener('wheel', onWheel);
       panels.forEach((panel) => {
         panel.inert = false;
+        panel.removeAttribute('data-moving');
         panel.style.visibility = '';
         panel.style.removeProperty('--in');
         panel.style.removeProperty('--out');
