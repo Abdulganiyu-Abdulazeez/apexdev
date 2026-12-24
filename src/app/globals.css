@@ -1101,6 +1101,7 @@ body {
   html {
     scroll-behavior: auto;
   }
+  ::view-transition-group(*),
   *,
   *::before,
   *::after {
