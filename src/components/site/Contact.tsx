@@ -6,8 +6,8 @@ import { contact, site } from '@/data/work';
 export default function Contact() {
   const [user, domain] = contact.email.split('@');
   return (
-    <section id="contact" aria-labelledby="contact-title" className="gutter contact">
-      <h2 id="contact-title" className="section-title">
+    <Screen id="contact" scene="quiet" enter="letter" className="calm contact">
+      <h2 className="section-title m" style={part(0, 90)}>
         Contact
       </h2>
       <p className="section-lede">If you are hiring, or have a product that needs a frontend people remember, write to me.</p>
