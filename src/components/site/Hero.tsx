@@ -9,8 +9,8 @@ export default function Hero() {
   return (
     <SceneZone scene="home" id="top" className="hero gutter">
       <p className="hero-intro">
-        Frontend and full-stack engineer in Lagos. I build the web side of real products: a marketplace that books
-        artisans through WhatsApp, a relapse-prevention platform, an agrifood export site.
+        Frontend and full-stack engineer in Lagos. I build the web side of real products: event sites that take
+        gifts and seat bookings, a marketplace that books artisans through WhatsApp, a relapse-prevention platform.
       </p>
 
       <h1 className="hero-name">
