@@ -1,7 +1,10 @@
 import Image from 'next/image';
 import SceneZone from './SceneZone';
 import Hint from './Hint';
-import { flagship, getProject, hostOf, isInDevelopment, liveSite, screenshotsOf } from '@/data/work';
+import MorphLink from './MorphLink';
+import ProjectDock from './ProjectDock';
+import Tilt from './Tilt';
+import { flagship, getProject, hostOf, isInDevelopment, liveSite, repoLink, screenshotsOf } from '@/data/work';
 
 export default function SelectedWork() {
   return (
