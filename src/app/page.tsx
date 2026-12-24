@@ -18,7 +18,7 @@ const screens = [
 
 export default function Home() {
   return (
-    <>
+    <Deck screens={screens}>
       <Hero />
       <SelectedWork />
       <SceneZone scene="quiet" className="calm">
