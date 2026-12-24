@@ -31,7 +31,7 @@ export default function ProjectDock({ items }: { items: Array<{ slug: string; na
             aria-current={active === i.slug ? 'true' : undefined}
           >
             {i.name}
-          </a>
+          </Link>
         ))}
       </nav>
     </div>
