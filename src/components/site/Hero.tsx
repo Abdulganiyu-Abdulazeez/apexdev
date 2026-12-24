@@ -14,12 +14,12 @@ export default function Hero() {
       </p>
 
       <h1 className="hero-name">
-        <span className="hero-line">
-          <span>{first}</span>
-        </span>
-        <span className="hero-line">
-          <span>{last}</span>
-        </span>
+        <LiveType weight={[700, 800]} width={[75, 100]} className="hero-line">
+          {first}
+        </LiveType>{' '}
+        <LiveType weight={[700, 800]} width={[75, 100]} className="hero-line">
+          {last}
+        </LiveType>
       </h1>
 
       <div className="hero-foot">
