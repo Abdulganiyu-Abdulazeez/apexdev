@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import MorphLink from './MorphLink';
+import Screen, { part } from './Screen';
 
 export interface IndexItem {
   slug: string;
