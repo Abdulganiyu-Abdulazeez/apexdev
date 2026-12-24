@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import SceneZone from './SceneZone';
 import Hint from './Hint';
 import MorphLink from './MorphLink';
 import ProjectDock from './ProjectDock';
