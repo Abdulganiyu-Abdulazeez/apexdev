@@ -91,7 +91,7 @@ export default function SelectedWork() {
                 </div>
               )}
             </article>
-          </SceneZone>
+          </Screen>
         );
       })}
 
