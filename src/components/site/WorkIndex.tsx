@@ -123,6 +123,7 @@ function Preview({ items, shown }: { items: IndexItem[]; shown: string | null })
             ),
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
