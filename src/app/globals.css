@@ -471,8 +471,8 @@ body {
   pointer-events: none;
 }
 /* The curtain and the card deck are busy worlds, so their text side needs more shade. */
-#eventic.work::before,
-#aehub-platform.work::before {
+.work[data-enter='curtain']::before,
+.work[data-enter='deck']::before {
   background: linear-gradient(90deg, rgba(13, 23, 25, 0.94) 0%, rgba(13, 23, 25, 0.86) 34%, rgba(13, 23, 25, 0) 68%);
 }
 .work > * {
