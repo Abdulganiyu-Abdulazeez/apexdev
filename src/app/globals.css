@@ -1031,11 +1031,6 @@ body {
       animation-timeline: view();
       animation-range: entry 0% cover 38%;
     }
-    .work-shot-place {
-      animation: shot-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 34%;
-    }
     .case-shot .case-shot-frame {
       animation: open-up linear both;
       animation-timeline: view();
