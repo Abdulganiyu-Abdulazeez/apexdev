@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import MorphLink from './MorphLink';
+import Screen, { part } from './Screen';
 
 export interface IndexItem {
   slug: string;
@@ -18,17 +20,24 @@ export interface IndexItem {
 export default function WorkIndex({ items }: { items: IndexItem[] }) {
   const [shown, setShown] = useState<string | null>(null);
 
+  // The row under the cursor leaves without the pointer moving, so clear it on scroll.
+  useEffect(() => {
+    const clear = () => setShown(null);
+    window.addEventListener('scroll', clear, { passive: true });
+    return () => window.removeEventListener('scroll', clear);
+  }, []);
+
   return (
-    <section id="more" aria-labelledby="more-work" className="gutter index-wrap">
-      <h2 id="more-work" className="section-title">
+    <Screen id="more" scene="quiet" enter="board" className="calm">
+      <h2 className="section-title m" style={part(0, 90)}>
         Other projects
       </h2>
       <ul className="index" onPointerLeave={() => setShown(null)}>
         {items.map((p, i) => (
           <li
             key={p.slug}
-            className="index-row"
-            style={{ ['--accent' as string]: p.accent, ['--i' as string]: i }}
+            className="index-row m"
+            style={{ ...part(0.12 + i * 0.1, 80 - i * 7), ['--accent' as string]: p.accent }}
             onPointerEnter={() => setShown(p.shot ? p.slug : null)}
           >
             <MorphLink href={`/projects/${p.slug}`} morph={`index-${p.slug}`} className="index-name">
@@ -51,7 +60,7 @@ export default function WorkIndex({ items }: { items: IndexItem[] }) {
         ))}
       </ul>
       <Preview items={items} shown={shown} />
-    </section>
+    </Screen>
   );
 }
 
@@ -104,7 +113,7 @@ function Preview({ items, shown }: { items: IndexItem[]; shown: string | null })
   }, [fine]);
 
   if (!fine) return null;
-  return (
+  return createPortal(
     <div ref={box} aria-hidden="true" className="preview" data-open={open}>
       <div className="preview-frame">
         {items.map(
@@ -114,6 +123,7 @@ function Preview({ items, shown }: { items: IndexItem[]; shown: string | null })
             ),
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

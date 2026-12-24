@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import SceneZone from './SceneZone';
+import Screen, { part } from './Screen';
 import Hint from './Hint';
 import LiveType from './LiveType';
 import { contact, site } from '@/data/work';
@@ -7,8 +7,8 @@ import { contact, site } from '@/data/work';
 export default function Hero() {
   const [first, last] = site.fullName;
   return (
-    <SceneZone scene="home" id="top" className="hero gutter">
-      <p className="hero-intro">
+    <Screen id="top" scene="home" enter="name" className="hero">
+      <p className="hero-intro m" style={part(0, 90)}>
         Frontend and full-stack engineer in Lagos. I build the web side of real products: event sites that take
         gifts and seat bookings, a marketplace that books artisans through WhatsApp, a relapse-prevention platform.
       </p>
@@ -22,7 +22,7 @@ export default function Hero() {
         </LiveType>
       </h1>
 
-      <div className="hero-foot">
+      <div className="hero-foot m" style={part(0, 40)}>
         <div className="hero-actions">
           <Link href="/#work" className="button">
             See selected work
@@ -32,10 +32,10 @@ export default function Hero() {
           </a>
         </div>
         <Hint
-          fine="Move your cursor. Every project below has a world of its own."
-          touch="Every project below has a world of its own."
+          fine="Scroll, or press the down arrow. Every project has a world of its own."
+          touch="Swipe up. Every project has a world of its own."
         />
       </div>
-    </SceneZone>
+    </Screen>
   );
 }

@@ -1,3 +1,13 @@
+# One screen
+
+- The home page is a single screen (`Deck.tsx`, `Screen.tsx`). Each section is fixed in place; scrolling, swiping or the arrow keys send the current one off the top and bring the next one in.
+- Each `Screen` has an `enter` name, and its arrival is styled in `globals.css` under "Arrivals". Everything leaves upward.
+- To add a section, wrap it in `Screen` and add its id to the list in `src/app/page.tsx`.
+- Content is scaled down slightly to fit short windows. If it still can't fit (a phone held sideways), the page goes back to normal scrolling so nothing is cut off.
+- Case studies are ordinary scrolling pages.
+
+---
+
 # Peak design update
 
 - **Address:** `site.url` is now https://apexdev20.vercel.app.

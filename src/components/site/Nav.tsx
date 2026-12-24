@@ -16,8 +16,9 @@ const links = [
 export default function Nav() {
   const path = usePathname();
   const row = useRef<HTMLUListElement>(null);
-  const section = useActiveSection('work more about contact', path);
-  const active = path.startsWith('/projects') || section === 'more' ? 'work' : section;
+  const section = useActiveSection('work more about experience background contact', path);
+  const group: Record<string, string> = { more: 'work', experience: 'about', background: 'about' };
+  const active = path.startsWith('/projects') ? 'work' : section && (group[section] ?? section);
 
   return (
     <header className="nav">

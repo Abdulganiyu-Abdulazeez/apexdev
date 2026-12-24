@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import Glide from './Glide';
 import { useActiveSection } from './useActiveSection';
@@ -22,15 +23,15 @@ export default function ProjectDock({ items }: { items: Array<{ slug: string; na
       <nav ref={row} aria-label="Projects" className="pills dock-row" data-no-world>
         <Glide row={row} active={active} />
         {items.map((i) => (
-          <a
+          <Link
             key={i.slug}
-            href={`#${i.slug}`}
+            href={`/#${i.slug}`}
             data-glide={i.slug}
             data-color={i.color}
             aria-current={active === i.slug ? 'true' : undefined}
           >
             {i.name}
-          </a>
+          </Link>
         ))}
       </nav>
     </div>

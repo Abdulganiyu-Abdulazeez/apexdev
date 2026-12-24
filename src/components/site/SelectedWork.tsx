@@ -1,21 +1,16 @@
 import Image from 'next/image';
-import SceneZone from './SceneZone';
 import Hint from './Hint';
+import LiveType from './LiveType';
 import MorphLink from './MorphLink';
 import ProjectDock from './ProjectDock';
+import Screen, { part } from './Screen';
 import Tilt from './Tilt';
 import { flagship, getProject, hostOf, isInDevelopment, liveSite, repoLink, screenshotsOf } from '@/data/work';
 
 export default function SelectedWork() {
   return (
     <div id="work">
-      <SceneZone scene="quiet" className="gutter section-head">
-        <h2 className="section-title">Selected work</h2>
-        <p className="section-lede">
-          Six products, each with a world built from what it does. Scroll slowly; the background changes with them.
-        </p>
-      </SceneZone>
-
+      <h2 className="sr-only">Selected work</h2>
       {flagship.map((f, index) => {
         const p = getProject(f.slug);
         if (!p) return null;
@@ -23,7 +18,7 @@ export default function SelectedWork() {
         const live = liveSite(p);
         const repo = repoLink(p);
         return (
-          <SceneZone key={f.slug} id={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
+          <Screen key={f.slug} id={f.slug} scene={f.scene} accent={p.accentColor} enter={f.scene} className="work">
             <article
               className="work-grid"
               style={{ ['--accent' as string]: p.accentColor ?? '#ECE8DF' }}
@@ -31,10 +26,12 @@ export default function SelectedWork() {
             >
               <div className="work-copy">
                 <h3 id={`work-${f.slug}`} className="work-name">
-                  {f.name}
+                  <LiveType weight={[700, 800]} width={[75, 95]}>
+                    {f.name}
+                  </LiveType>
                 </h3>
-                <p className="work-pitch">{f.pitch}</p>
-                <dl className="facts">
+                <p className="work-pitch m" style={part(0.35, 78)}>{f.pitch}</p>
+                <dl className="facts work-facts m" style={part(0.5, 66)}>
                   <dt>Role</dt>
                   <dd>{f.role}</dd>
                   <dt>Stack</dt>
@@ -46,7 +43,7 @@ export default function SelectedWork() {
                     </>
                   )}
                 </dl>
-                <div className="work-actions">
+                <div className="work-actions m" style={part(0.65, 54)}>
                   <MorphLink
                     href={`/projects/${p.slug}`}
                     morph={`work-${f.slug}`}
@@ -66,31 +63,35 @@ export default function SelectedWork() {
                     </a>
                   )}
                 </div>
-                <Hint fine={f.hint} touch={f.touchHint} className="work-hint" />
+                <div className="m" style={part(0.8, 42)}>
+                  <Hint fine={f.hint} touch={f.touchHint} className="work-hint" />
+                </div>
               </div>
 
               {shot && (
-                <Tilt className="work-shot-place">
-                  <MorphLink
-                    href={`/projects/${p.slug}`}
-                    morph={`work-${f.slug}`}
-                    className="work-shot"
-                    data-cursor="Open"
-                    aria-label={`${f.name} case study`}
-                    tabIndex={-1}
-                  >
-                    <Image
-                      src={shot}
-                      alt={`${f.name} home page`}
-                      fill
-                      sizes="(min-width: 1024px) 30vw, 92vw"
-                      priority={index === 0}
-                    />
-                  </MorphLink>
-                </Tilt>
+                <div className="work-shot-place" style={part(0.3, 105)}>
+                  <Tilt>
+                    <MorphLink
+                      href={`/projects/${p.slug}`}
+                      morph={`work-${f.slug}`}
+                      className="work-shot"
+                      data-cursor="Open"
+                      aria-label={`${f.name} case study`}
+                      tabIndex={-1}
+                    >
+                      <Image
+                        src={shot}
+                        alt={`${f.name} home page`}
+                        fill
+                        sizes="(min-width: 1024px) 30vw, 92vw"
+                        priority={index === 0}
+                      />
+                    </MorphLink>
+                  </Tilt>
+                </div>
               )}
             </article>
-          </SceneZone>
+          </Screen>
         );
       })}
 
