@@ -837,7 +837,7 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     ],
     tags: ['React', 'TypeScript', 'Canvas API', 'Algorithms', 'Vercel'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://algo-visualizer-apex.vercel.app',
+    liveUrl: '',
     architectureSnippet: {
       filename: 'engine/visualizer.ts',
       language: 'typescript',
