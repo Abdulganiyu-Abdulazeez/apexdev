@@ -1151,6 +1151,16 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   transform: translate(calc((1 - var(--t)) * 18vw), calc((1 - var(--t)) * -85vh)) rotate(calc((1 - var(--t)) * 48deg));
 }
 
+/* AEHub: turned over like its quiz cards. */
+[data-enter='deck'] .live-letter {
+  transform: perspective(600px) rotateY(calc((1 - var(--t)) * -180deg));
+  backface-visibility: hidden;
+}
+[data-enter='deck'] .work-shot-place {
+  transform: perspective(1400px) rotateY(calc((1 - var(--t)) * 180deg)) scale(calc(0.8 + var(--t) * 0.2));
+  backface-visibility: hidden;
+}
+
   }
 }
 
