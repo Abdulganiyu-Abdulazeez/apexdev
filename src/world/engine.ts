@@ -118,7 +118,7 @@ export function createWorld(container: HTMLElement) {
     } else {
       const layer = factories[key]({ accent, quality, pixelRatio });
       layer.resize(width, height, pixelRatio);
-      slots.push({ id, layer, opacity: 0, target: 1 });
+      slots.push({ id, layer, opacity: 0, target: 1, zoom: ARRIVE });
     }
     // Never keep more than three worlds alive while scrolling fast.
     while (slots.length > 3) slots.shift()!.layer.dispose();
