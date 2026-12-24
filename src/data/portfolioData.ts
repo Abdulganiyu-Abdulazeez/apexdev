@@ -600,7 +600,7 @@ function pickReadableText(bgHex: string, darkInk: string): string {
     id: '08',
     slug: 'peda-platform',
     codeNumber: '08',
-    title: 'PEDA Agrifood Export Platform',
+    title: 'PEDA',
     subtitle: 'Agrifood Export Enabler & Trade Infrastructure Engine',
     genre: 'Agrifood & Global Trade',
     actionLabel: 'Visit Website →',
