@@ -23,7 +23,7 @@ export default function ProjectDock({ items }: { items: Array<{ slug: string; na
       <nav ref={row} aria-label="Projects" className="pills dock-row" data-no-world>
         <Glide row={row} active={active} />
         {items.map((i) => (
-          <a
+          <Link
             key={i.slug}
             href={`#${i.slug}`}
             data-glide={i.slug}
