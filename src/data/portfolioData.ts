@@ -457,7 +457,7 @@ function pickReadableText(bgHex: string, darkInk: string): string {
       { label: 'QUIZ COMPLETION', value: '+42%', change: 'INCREASED' },
     ],
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Vite'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Agunwami-Enterprise/aehub-onboarding',
     liveUrl: 'https://aehub-eafa6.web.app/',
     architectureSnippet: {
       filename: 'modules/quiz/grader.ts',
