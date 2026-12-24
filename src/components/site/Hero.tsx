@@ -7,8 +7,8 @@ import { contact, site } from '@/data/work';
 export default function Hero() {
   const [first, last] = site.fullName;
   return (
-    <SceneZone scene="home" id="top" className="hero gutter">
-      <p className="hero-intro">
+    <Screen id="top" scene="home" enter="name" className="hero">
+      <p className="hero-intro m" style={part(0, 90)}>
         Frontend and full-stack engineer in Lagos. I build the web side of real products: event sites that take
         gifts and seat bookings, a marketplace that books artisans through WhatsApp, a relapse-prevention platform.
       </p>
