@@ -520,7 +520,7 @@ function pickReadableText(bgHex: string, darkInk: string): string {
       { label: 'CHECKOUT', value: '2 STEPS', change: 'STREAMLINED' },
     ],
     tags: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Zustand', 'Vercel'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Agunwami-Enterprise/Trendora-Stores-frontend',
     liveUrl: 'https://trendora-stores.vercel.app/',
     architectureSnippet: {
       filename: 'store/cart.ts',
