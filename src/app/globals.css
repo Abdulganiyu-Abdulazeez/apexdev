@@ -499,6 +499,10 @@ body {
 .work > * {
   position: relative;
 }
+/* Projects fill the screen, so jumping to one should not leave a gap above it. */
+.work[id] {
+  scroll-margin-top: 0;
+}
 .work-grid {
   display: grid;
   gap: 3rem;
