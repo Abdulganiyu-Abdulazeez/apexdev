@@ -580,7 +580,7 @@ function pickReadableText(bgHex: string, darkInk: string): string {
       { label: 'TRACK CAPACITY', value: '100% REALTIME', change: 'AUTOMATED' },
     ],
     tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'REST API'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/htc-camp-portal',
     liveUrl: 'https://htc-camp-portal.vercel.app',
     architectureSnippet: {
       filename: 'services/registration.ts',
