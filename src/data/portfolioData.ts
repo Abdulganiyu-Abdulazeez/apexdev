@@ -1116,7 +1116,7 @@ fun slotIndex(size: Int, now: Long = System.currentTimeMillis()): Int =
     ],
     tags: ['Next.js', 'TypeScript', 'Gemini AI', 'Tailwind CSS', 'EdTech'],
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    liveUrl: 'https://v0-ui-for-luminar.vercel.app',
     architectureSnippet: {
       filename: 'services/tutor.ts',
       language: 'typescript',
