@@ -186,14 +186,37 @@ export default function Deck({ screens, children }: Props) {
       step(Math.sign(e.deltaY));
     };
 
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target as HTMLElement;
+      if (t.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const space = e.key === ' ' && !t.closest('a, button');
+      const dir =
+        e.key === 'ArrowDown' || e.key === 'PageDown' || (space && !e.shiftKey)
+          ? 1
+          : e.key === 'ArrowUp' || e.key === 'PageUp' || (space && e.shiftKey)
+            ? -1
+            : 0;
+      if (!dir && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      if (e.key === 'Home') goTo(0);
+      else if (e.key === 'End') goTo(last);
+      else if (!e.repeat || performance.now() > lockedUntil) {
+        lockedUntil = performance.now() + LOCK_MS;
+        step(dir);
+      }
+    };
+
     paint();
     wake();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKey);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKey);
       panels.forEach((panel) => {
         panel.inert = false;
         panel.removeAttribute('data-moving');
