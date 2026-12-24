@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = getProject(nextSlug);
 
   return (
-    <article className="case" style={{ ['--accent' as string]: accent }}>
+    <article className="case" data-scene={scene} style={{ ['--accent' as string]: accent }}>
       <SetScene scene={scene} accent={accent} />
 
       <header className="case-head gutter">
