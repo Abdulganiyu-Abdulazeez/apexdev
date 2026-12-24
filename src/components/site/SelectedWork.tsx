@@ -60,6 +60,11 @@ export default function SelectedWork() {
                       {hostOf(live)}
                     </a>
                   )}
+                  {repo && (
+                    <a href={repo} target="_blank" rel="noreferrer" className="link-quiet">
+                      Code
+                    </a>
+                  )}
                 </div>
                 <Hint fine={f.hint} touch={f.touchHint} className="work-hint" />
               </div>
