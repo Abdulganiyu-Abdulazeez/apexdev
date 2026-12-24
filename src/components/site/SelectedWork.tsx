@@ -30,8 +30,8 @@ export default function SelectedWork() {
                     {f.name}
                   </LiveType>
                 </h3>
-                <p className="work-pitch">{f.pitch}</p>
-                <dl className="facts">
+                <p className="work-pitch m" style={part(0.35, 78)}>{f.pitch}</p>
+                <dl className="facts work-facts m" style={part(0.5, 66)}>
                   <dt>Role</dt>
                   <dd>{f.role}</dd>
                   <dt>Stack</dt>
