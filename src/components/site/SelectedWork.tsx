@@ -12,7 +12,7 @@ export default function SelectedWork() {
       <SceneZone scene="quiet" className="gutter section-head">
         <h2 className="section-title">Selected work</h2>
         <p className="section-lede">
-          Five products, each with a world built from what it does. Scroll slowly; the background changes with them.
+          Six products, each with a world built from what it does. Scroll slowly; the background changes with them.
         </p>
       </SceneZone>
 
