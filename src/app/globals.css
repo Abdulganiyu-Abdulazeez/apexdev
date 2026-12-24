@@ -594,13 +594,6 @@ body {
   gap: 0.35rem 2rem;
   padding: clamp(0.7rem, 1.75vh, 1.35rem) 0;
   border-bottom: 1px solid var(--reed);
-  animation: row-in 0.55s var(--ease-out) calc(var(--i) * 45ms) backwards;
-}
-@keyframes row-in {
-  from {
-    opacity: 0;
-    transform: translateX(1.5rem);
-  }
 }
 @media (min-width: 900px) {
   .index-row {
