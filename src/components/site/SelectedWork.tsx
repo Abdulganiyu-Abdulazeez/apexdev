@@ -47,9 +47,14 @@ export default function SelectedWork() {
                   )}
                 </dl>
                 <div className="work-actions">
-                  <Link href={`/projects/${p.slug}`} className="button" data-cursor="Read">
+                  <MorphLink
+                    href={`/projects/${p.slug}`}
+                    morph={`work-${f.slug}`}
+                    className="button"
+                    data-cursor="Read"
+                  >
                     Read the case study
-                  </Link>
+                  </MorphLink>
                   {live && (
                     <a href={live} target="_blank" rel="noreferrer" className="link-quiet">
                       {hostOf(live)}
