@@ -1196,6 +1196,12 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   transform: translateX(calc((1 - var(--t)) * 46vw)) skewX(calc((1 - var(--t)) * -16deg));
 }
 
+/* Other projects: a departures board. */
+[data-enter='board'] .index-row {
+  transform-origin: 50% 0;
+  transform: perspective(900px) rotateX(calc((1 - var(--t)) * -96deg));
+}
+
   }
 }
 
