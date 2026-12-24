@@ -6,6 +6,9 @@ import { createField } from './scenes/field';
 import { createPulse } from './scenes/pulse';
 import { createBoxes } from './scenes/boxes';
 import { createFloors } from './scenes/floors';
+import { createCurtain } from './scenes/curtain';
+import { createCampus } from './scenes/campus';
+import { createDeck } from './scenes/deck';
 import type { FrameContext, LayerOptions, PointerState, SceneKey, WorldLayer } from './types';
 
 const factories: Record<SceneKey, (o: LayerOptions) => WorldLayer> = {
