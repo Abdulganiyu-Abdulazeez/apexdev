@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import Glide from './Glide';
 import { useActiveSection } from './useActiveSection';
