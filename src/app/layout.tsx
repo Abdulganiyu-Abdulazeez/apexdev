@@ -57,6 +57,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <Cursor />
+        <Magnetism />
+        <MorphListener />
       </body>
     </html>
   );
