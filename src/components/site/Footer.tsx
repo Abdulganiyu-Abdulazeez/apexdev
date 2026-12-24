@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { site } from '@/data/work';
 
 export default function Footer() {
