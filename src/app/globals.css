@@ -220,6 +220,28 @@ body {
   will-change: font-variation-settings;
 }
 
+/* ---------- Tilt ---------- */
+
+.tilt {
+  perspective: 1100px;
+}
+.tilt-body {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.tilt-light {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: radial-gradient(38rem circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.2), transparent 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.tilt:hover .tilt-light {
+  opacity: 1;
+}
+
 /* ---------- Shared type and controls ---------- */
 
 .button {
