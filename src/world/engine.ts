@@ -42,7 +42,8 @@ const LEAVE = 1.5;
 /**
  * One WebGL context for the whole site. It lives in the root layout, so it
  * survives route changes, and crossfades between worlds when a page or a
- * scroll position asks for a different one.
+ * scroll position asks for a different one. The camera flies through the change,
+ * and the world leans a little against the scroll so it feels like it has weight.
  */
 export function createWorld(container: HTMLElement) {
   let renderer: THREE.WebGLRenderer;
