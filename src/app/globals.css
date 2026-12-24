@@ -440,12 +440,18 @@ body {
   gap: 1.75rem;
 }
 
-@keyframes rise {
+@keyframes settle-letter {
   from {
-    transform: translateY(105%);
+    opacity: 0;
+    transform: translateY(0.18em);
+    font-weight: 200;
+    font-variation-settings: 'wdth' 100, 'opsz' 96;
   }
-  to {
-    transform: translateY(0);
+}
+@keyframes settle {
+  from {
+    font-weight: 200;
+    font-variation-settings: 'wdth' 100, 'opsz' 96;
   }
 }
 @keyframes fade {
