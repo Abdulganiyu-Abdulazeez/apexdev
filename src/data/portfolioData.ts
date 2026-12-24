@@ -1013,17 +1013,12 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/hansha',
     liveUrl: 'https://advice-generator-app-by-azedkode.vercel.app',
     architectureSnippet: {
-      filename: 'hooks/useAdvice.ts',
-      language: 'typescript',
-      code: `export function useAdvice() {
-  const [advice, setAdvice] = useState<Advice | null>(null);
-  const fetchAdvice = async () => {
-    const res = await fetch("https://api.adviceslip.com/advice");
-    const data = await res.json();
-    setAdvice(data.slip);
-  };
-  return { advice, fetchAdvice };
-}`,
+      filename: 'android/app/src/main/java/app/hansha/Store.kt',
+      language: 'kotlin',
+      code: `const val ROTATE_MS = 2 * 60 * 1000L
+
+fun slotIndex(size: Int, now: Long = System.currentTimeMillis()): Int =
+    if (size == 0) 0 else ((now / ROTATE_MS) % size).toInt()`,
     },
   },
   {
