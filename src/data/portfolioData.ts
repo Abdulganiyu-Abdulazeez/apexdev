@@ -711,14 +711,10 @@ function pickReadableText(bgHex: string, darkInk: string): string {
         techHighlight: 'React, Vite, on-device storage',
       },
     ],
-    metrics: [
-      { label: 'FRAMERATE', value: '60 FPS', change: 'SMOOTH' },
-      { label: 'DRAW CALLS', value: '38 CALLS', change: 'OPTIMIZED' },
-      { label: 'PATH COMPUTE', value: '< 5ms', change: 'FAST' },
-    ],
-    tags: ['Three.js', 'WebGL', 'TypeScript', 'Algorithms', 'HTML5 Canvas'],
-    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
-    liveUrl: 'https://github.com/Abdulganiyu-Abdulazeez',
+    metrics: [],
+    tags: ['React 19', 'TypeScript', 'MapLibre', 'OpenStreetMap', 'Django', 'WebSockets'],
+    githubUrl: 'https://github.com/Abdulganiyu-Abdulazeez/orbit',
+    liveUrl: 'https://orbitlocalmap.vercel.app',
     architectureSnippet: {
       filename: 'pathfinding/astar.ts',
       language: 'typescript',
