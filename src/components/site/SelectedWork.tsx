@@ -3,6 +3,7 @@ import Hint from './Hint';
 import LiveType from './LiveType';
 import MorphLink from './MorphLink';
 import ProjectDock from './ProjectDock';
+import Screen, { part } from './Screen';
 import Tilt from './Tilt';
 import { flagship, getProject, hostOf, isInDevelopment, liveSite, repoLink, screenshotsOf } from '@/data/work';
 
