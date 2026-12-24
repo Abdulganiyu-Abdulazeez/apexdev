@@ -151,9 +151,11 @@ export default async function ProjectPage({ params }: Props) {
             </h2>
             <div className="gallery">
               {shots.slice(1).map((src) => (
-                <div key={src} className="case-shot-frame">
-                  <Image src={src} alt={`${project.title} screenshot`} fill sizes="(min-width: 1024px) 50vw, 92vw" />
-                </div>
+                <Tilt key={src} max={6}>
+                  <div className="case-shot-frame">
+                    <Image src={src} alt={`${project.title} screenshot`} fill sizes="(min-width: 1024px) 50vw, 92vw" />
+                  </div>
+                </Tilt>
               ))}
             </div>
           </section>
