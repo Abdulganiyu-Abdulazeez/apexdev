@@ -324,9 +324,6 @@ body {
   color: var(--mist);
   margin-bottom: 1rem;
 }
-* + .sub-title {
-  margin-top: 3rem;
-}
 
 .facts {
   display: grid;
