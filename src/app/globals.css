@@ -1048,6 +1048,93 @@ body {
   }
 }
 
+/* ---------- One screen ---------- */
+
+/*
+  .zone is an empty stop on the scroll track; .panel is the screen shown there.
+  Deck.tsx drives two numbers on each panel, both 0 to 1:
+    --in   how far it has arrived
+    --out  how far it has left
+  Every moving part (.m) turns --in into its own --t, starting after its delay --d
+  and always landing exactly when the panel does. Everything leaves upwards.
+*/
+.panel {
+  --in: 1;
+  --out: 0;
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+}
+/* Projects leave room for the dock. */
+.panel.work {
+  padding-bottom: 5.5rem;
+}
+@media (min-width: 768px) {
+  .panel:not(.work, .hero) {
+    padding-bottom: 5rem;
+  }
+}
+.panel-body {
+  position: relative;
+  width: 100%;
+}
+.panel::before {
+  opacity: calc(var(--in) * (1 - var(--out)));
+}
+.calm::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 23, 25, 0.74);
+  pointer-events: none;
+}
+
+html:has(.deck[data-mode='stage']) {
+  scroll-behavior: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-y: none;
+}
+html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
+  display: none;
+}
+.deck[data-mode='stage'] .zone {
+  height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.deck[data-mode='stage'] .panel {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+.deck[data-mode='stage'] .zone:first-child .panel {
+  visibility: visible;
+}
+
+.m,
+.work-shot-place,
+.panel .live-letter {
+  --t: clamp(0, var(--in) * (1 + var(--d, 0)) - var(--d, 0), 1);
+  /* Gone early on the way out, so two screens never read through each other. */
+  opacity: calc(var(--t) * clamp(0, 1 - var(--out) * 1.65, 1));
+  translate: 0 calc(var(--out) * var(--lift, 60vh) * -1);
+}
+.panel .live-letter {
+  --d: calc(var(--i) / var(--n) * 0.7);
+  --lift: calc(62vh + var(--i) / var(--n) * 46vh);
+}
+.section-title.m {
+  font-variation-settings: 'wdth' calc(100 - var(--t) * 15);
+  font-weight: calc(200 + var(--t) * 450);
+}
+
   }
 }
 
