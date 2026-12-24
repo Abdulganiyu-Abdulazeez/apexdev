@@ -106,7 +106,7 @@ export function getFlagship(slug: string) {
 }
 
 /** The order case studies are read in, for next/previous links. */
-export const readingOrder = [...flagship.map((f) => f.slug), ...moreWork.map((m) => m.slug), ...lab.map((l) => l.slug)];
+export const readingOrder = [...flagship.map((f) => f.slug), ...otherProjects.map((o) => o.slug)];
 
 export function sceneFor(project: ProjectItem): { scene: SceneKey; accent: string } {
   const f = getFlagship(project.slug);
