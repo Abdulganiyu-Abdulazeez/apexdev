@@ -36,6 +36,9 @@ interface Slot {
 
 const INTERACTIVE = 'a, button, input, textarea, select, label, summary, [role="button"], [data-no-world]';
 
+const ARRIVE = 0.8;
+const LEAVE = 1.5;
+
 /**
  * One WebGL context for the whole site. It lives in the root layout, so it
  * survives route changes, and crossfades between worlds when a page or a
