@@ -990,11 +990,10 @@ const nextStep = upcoming === -1 ? route.steps.length - 1 : upcoming;`,
     previewImage: '/images/projects/hansha.jpg',
     screenshots: ['/images/projects/hansha.jpg'],
     summary:
-      'A clean, responsive advice generator web application built as a Frontend Mentor challenge that fetches random wisdom quotes on demand.',
+      'An Android home-screen card that shows a Bible verse, a Qur’an ayah, a quote or a proverb, and turns to a new one every two minutes. It began as a Frontend Mentor advice generator.',
     challenge:
-      'Designing a smooth dice-roll interaction with API request throttling to prevent rapid re-query spam.',
-    myRole:
-      'Creator & Developer. Implemented pixel-perfect layout, dice trigger animation, and asynchronous API data fetching.',
+      'A card that changes every two minutes would normally keep waking the phone. This one had to turn on time, match what the app shows, and cost the battery nothing.',
+    myRole: 'Creator: the Kotlin app and widget, and the Vue landing page.',
     architecturePoints: [
       {
         title: 'Dice Trigger Animation',
