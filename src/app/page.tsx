@@ -1,3 +1,6 @@
+import About from '@/components/site/About';
+import Contact from '@/components/site/Contact';
+import Deck from '@/components/site/Deck';
 import Hero from '@/components/site/Hero';
 import SelectedWork from '@/components/site/SelectedWork';
 import WorkIndex from '@/components/site/WorkIndex';
