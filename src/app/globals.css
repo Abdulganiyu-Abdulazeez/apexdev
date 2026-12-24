@@ -497,7 +497,7 @@ body {
   }
 }
 .work-name {
-  font-size: clamp(3.25rem, 9vw, 8.5rem);
+  font-size: clamp(2.9rem, min(9vw, 15.5svh), 8.5rem);
   font-weight: 700;
   font-variation-settings: 'wdth' 75, 'opsz' 96;
   line-height: 0.86;
