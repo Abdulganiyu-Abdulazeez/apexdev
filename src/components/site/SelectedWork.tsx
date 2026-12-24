@@ -21,6 +21,7 @@ export default function SelectedWork() {
         if (!p) return null;
         const shot = screenshotsOf(p)[0];
         const live = liveSite(p);
+        const repo = repoLink(p);
         return (
           <SceneZone key={f.slug} scene={f.scene} accent={p.accentColor} className="work gutter">
             <article
