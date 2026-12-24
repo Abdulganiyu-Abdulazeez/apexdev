@@ -687,22 +687,28 @@ function pickReadableText(bgHex: string, darkInk: string): string {
       'Full stack: the MapLibre interface, live tracking and route following, the Django API and the WebSocket location channel.',
     architecturePoints: [
       {
-        title: 'Three.js Instanced Geometries',
+        title: 'A campus people recognise',
         detail:
-          'Combined repetitive building elements into instanced meshes to minimize WebGL draw calls.',
-        techHighlight: 'Three.js InstancedMesh',
+          'Forty-five University of Lagos places seeded at their OpenStreetMap positions, on a base map that needs no paid key.',
+        techHighlight: 'MapLibre GL JS, OpenStreetMap',
       },
       {
-        title: 'A* 3D Graph Pathfinding',
+        title: 'Directions that follow you',
         detail:
-          'Wrote weighted graph traversal for stairwells and corridors, finding shortest paths in under 5ms.',
-        techHighlight: 'A* Algorithm in TypeScript',
+          'Your position is projected onto the route as you walk, which gives the distance left, the time left, the next turn and how far off the line you are.',
+        techHighlight: 'TypeScript geometry, open routing',
       },
       {
-        title: 'Interactive Floor Controls',
+        title: 'Friends on the same map',
         detail:
-          'Created smooth camera transitions and floor cutaways when switching between building levels.',
-        techHighlight: 'Three.js Camera Lerping',
+          'A token-authenticated WebSocket carries live pins, and an event’s pins only reach the people in that event.',
+        techHighlight: 'Django Channels, Redis',
+      },
+      {
+        title: 'Works without an account',
+        detail:
+          'Guest mode keeps the map, search, live tracking, directions and saved places on the device, with no server behind it.',
+        techHighlight: 'React, Vite, on-device storage',
       },
     ],
     metrics: [
