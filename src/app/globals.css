@@ -929,6 +929,7 @@ body {
 }
 .case-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 5.5rem;
   padding-top: 12vh;
   padding-bottom: 12vh;
