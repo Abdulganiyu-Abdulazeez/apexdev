@@ -164,10 +164,10 @@ export default async function ProjectPage({ params }: Props) {
 
       {next && (
         <nav aria-label="Next case study" className="gutter case-next">
-          <Link href={`/projects/${next.slug}`} data-cursor="Next">
+          <MorphLink href={`/projects/${next.slug}`} morph="next-title" data-cursor="Next">
             <span className="case-next-label">Next</span>
-            <span className="case-next-title">{getFlagship(next.slug)?.name ?? next.title}</span>
-          </Link>
+            <span id="next-title" className="case-next-title">{getFlagship(next.slug)?.name ?? next.title}</span>
+          </MorphLink>
         </nav>
       )}
     </article>
