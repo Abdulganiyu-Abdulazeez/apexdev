@@ -1026,8 +1026,7 @@ body {
 /* Tied to the scroll position itself, so nothing plays unless you move. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .work-name,
-    .section-title {
+    .case .section-title {
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 38%;
