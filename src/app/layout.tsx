@@ -9,11 +9,13 @@ import { MorphListener } from '@/components/site/MorphLink';
 import { site } from '@/data/work';
 import './globals.css';
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  axes: ['wdth', 'opsz'],
+// Self-hosted, so builds and visitors never wait on Google Fonts.
+const display = localFont({
+  src: '../fonts/bricolage-grotesque-latin-standard-normal.woff2',
+  weight: '200 800',
   variable: '--font-display',
   display: 'swap',
+  declarations: [{ prop: 'font-stretch', value: '75% 100%' }],
 });
 
 const text = Newsreader({
