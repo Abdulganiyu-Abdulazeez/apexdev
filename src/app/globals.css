@@ -704,6 +704,27 @@ body {
 .prose p + p {
   margin-top: 1.2em;
 }
+.prose-large {
+  display: grid;
+  gap: clamp(1.25rem, 3vh, 2rem) 6vw;
+  margin-top: clamp(1.5rem, 5vh, 3.5rem);
+}
+.prose-large p,
+.prose-large p + p {
+  margin: 0;
+}
+@media (min-width: 1024px) {
+  .prose-large {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prose-large p {
+    font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+    line-height: 1.5;
+  }
+}
+.timeline {
+  margin-top: clamp(1.25rem, 4vh, 3rem);
+}
 .timeline li {
   padding: 1rem 0;
   border-top: 1px solid var(--reed);
