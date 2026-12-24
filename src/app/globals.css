@@ -504,7 +504,7 @@ body {
   letter-spacing: -0.025em;
 }
 .work-pitch {
-  margin: 1.4rem 0 2rem;
+  margin: clamp(0.9rem, 2.4vh, 1.4rem) 0 clamp(1.1rem, 3vh, 2rem);
   max-width: 34ch;
   font-family: var(--font-text), Georgia, serif;
   font-size: clamp(1.2rem, 1.7vw, 1.45rem);
