@@ -39,6 +39,15 @@ export default function Contact() {
           </li>
         </ul>
       </div>
-    </section>
+
+      <footer className="contact-foot m" style={part(0.9, 50)}>
+        <p>
+          © {new Date().getFullYear()} {site.fullName.join(' ')}. Built with Next.js and hand-written WebGL shaders.
+        </p>
+        <a href={site.repo} target="_blank" rel="noreferrer" className="link-quiet">
+          Source on GitHub
+        </a>
+      </footer>
+    </Screen>
   );
 }
