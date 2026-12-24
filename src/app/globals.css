@@ -1224,6 +1224,26 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   transform: translate(calc((1 - var(--t)) * 4vw), calc((1 - var(--t)) * 10vh));
 }
 
+/* Contact: the address is written out, letter by letter. */
+[data-enter='letter'] .live-letter {
+  transform-origin: 0 100%;
+  transform: scaleX(calc(var(--t))) skewX(calc((1 - var(--t)) * -40deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m,
+  .m > *,
+  .work-shot-place,
+  .panel .live-letter,
+  .background-grid > * {
+    transform: none !important;
+    translate: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
   }
 }
 
