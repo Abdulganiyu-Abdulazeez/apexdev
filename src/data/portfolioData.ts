@@ -673,7 +673,7 @@ function pickReadableText(bgHex: string, darkInk: string): string {
     actionLabel: 'Open the map',
     category: 'ONGOING',
     projectType: 'ONGOING',
-    engine: 'THREE.JS / WEBGL / TYPESCRIPT',
+    engine: 'REACT / MAPLIBRE / DJANGO',
     status: 'ONGOING',
     accentColor: '#38bdf8',
     previewImage: '/images/projects/orbit.svg',
