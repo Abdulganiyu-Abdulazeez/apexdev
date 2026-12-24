@@ -151,6 +151,64 @@ body {
   font-weight: 600;
 }
 
+/* ---------- Tab pill glide ---------- */
+
+.pills {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(19, 33, 31, 0.97);
+  box-shadow: inset 0 0 0 1px var(--reed);
+}
+.pills [data-glide] {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: rgba(236, 232, 223, 0.78);
+  transition: color 0.25s;
+}
+.pills [data-glide][data-lit] {
+  color: var(--ink);
+}
+.pills [data-glide]:active {
+  scale: 0.96;
+}
+.glide {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  /* Leading edge quick, trailing edge late: the pill stretches, then catches up. */
+  transition:
+    left 0.62s var(--spring),
+    right 0.62s var(--spring),
+    background-color 0.35s,
+    opacity 0.25s;
+}
+.glide[data-dir='right'] {
+  transition-duration: 0.72s, 0.42s, 0.35s, 0.25s;
+}
+.glide[data-dir='left'] {
+  transition-duration: 0.42s, 0.72s, 0.35s, 0.25s;
+}
+.glide[data-shown='true'] {
+  opacity: 1;
+}
+.glide[data-instant] {
+  transition: opacity 0.25s;
+}
+
 /* ---------- Shared type and controls ---------- */
 
 .button {
