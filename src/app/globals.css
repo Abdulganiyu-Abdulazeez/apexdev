@@ -1213,6 +1213,17 @@ html:has(.deck[data-mode='stage'])::-webkit-scrollbar {
   transform: translateX(calc((1 - var(--t)) * 3vw));
 }
 
+/* Background: three pieces gather. */
+[data-enter='gather'] .background-grid > :nth-child(1) {
+  transform: translateX(calc((1 - var(--t)) * -4vw));
+}
+[data-enter='gather'] .background-grid > :nth-child(2) {
+  transform: translate(calc((1 - var(--t)) * 4vw), calc((1 - var(--t)) * -10vh));
+}
+[data-enter='gather'] .background-grid > :nth-child(3) {
+  transform: translate(calc((1 - var(--t)) * 4vw), calc((1 - var(--t)) * 10vh));
+}
+
   }
 }
 
