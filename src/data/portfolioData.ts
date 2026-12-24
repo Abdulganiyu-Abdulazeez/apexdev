@@ -676,9 +676,9 @@ function pickReadableText(bgHex: string, darkInk: string): string {
     engine: 'REACT / MAPLIBRE / DJANGO',
     status: 'ONGOING',
     accentColor: '#38bdf8',
-    previewImage: '/images/projects/orbit.svg',
+    previewImage: '/images/projects/orbit.jpg',
     logoUrl: '/images/projects/orbit.svg',
-    screenshots: ['/images/projects/orbit.svg'],
+    screenshots: ['/images/projects/orbit.jpg'],
     summary:
       'Interactive 3D indoor map with multi-level floor switching, A* pathfinding between rooms, POI markers, and smooth WebGL rendering.',
     challenge:
