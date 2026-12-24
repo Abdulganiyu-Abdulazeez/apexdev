@@ -592,7 +592,7 @@ body {
   position: relative;
   display: grid;
   gap: 0.35rem 2rem;
-  padding: 1.35rem 0;
+  padding: clamp(0.7rem, 1.75vh, 1.35rem) 0;
   border-bottom: 1px solid var(--reed);
   animation: row-in 0.55s var(--ease-out) calc(var(--i) * 45ms) backwards;
 }
