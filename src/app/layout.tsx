@@ -29,7 +29,7 @@ const text = localFont({
 
 const name = site.fullName.join(' ');
 const description =
-  'Frontend and full-stack engineer in Lagos. Case studies of Trendora, AEHub, Recova, Orbit, Eventic and Plugr, each with its own interactive WebGL world.';
+  'Software engineer in Lagos. Case studies of Trendora, AEHub, Recova, Orbit, Eventic and Plugr, each with its own interactive WebGL world.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
