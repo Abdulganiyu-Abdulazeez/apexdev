@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <Screen id="top" scene="home" enter="name" className="hero">
       <p className="hero-intro m" style={part(0, 90)}>
-        Frontend and full-stack engineer in Lagos. I build the web side of real products: event sites that take
+        Software engineer in Lagos. I build the web side of real products: event sites that take
         gifts and seat bookings, a marketplace that books artisans through WhatsApp, a relapse-prevention platform.
       </p>
 

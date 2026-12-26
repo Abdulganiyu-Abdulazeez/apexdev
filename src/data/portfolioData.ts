@@ -1153,7 +1153,7 @@ export const experienceList: ExperienceItem[] = [
   },
   {
     id: 'exp-2',
-    role: 'Frontend Engineer',
+    role: 'Software Engineer',
     company: 'Recova',
     duration: 'January 2026 – Present',
     location: 'Lagos, Nigeria',

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { site } from '@/data/work';
 
-export const alt = `${site.fullName.join(' ')}, frontend engineer`;
+export const alt = `${site.fullName.join(' ')}, software engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -40,7 +40,7 @@ export default function OpengraphImage() {
           <span>{site.fullName[0]}</span>
           <span>{site.fullName[1]}</span>
         </div>
-        <div style={{ fontSize: 34, marginTop: 36, color: '#8FA09C' }}>Frontend and full-stack engineer in Lagos</div>
+        <div style={{ fontSize: 34, marginTop: 36, color: '#8FA09C' }}>Software engineer in Lagos</div>
       </div>
     ),
     size,

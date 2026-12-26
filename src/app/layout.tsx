@@ -29,16 +29,16 @@ const text = localFont({
 
 const name = site.fullName.join(' ');
 const description =
-  'Frontend and full-stack engineer in Lagos. Case studies of Trendora, AEHub, Recova, Orbit, Eventic and Plugr, each with its own interactive WebGL world.';
+  'Software engineer in Lagos. Case studies of Trendora, AEHub, Recova, Orbit, Eventic and Plugr, each with its own interactive WebGL world.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${name}, frontend engineer`, template: `%s | ${name}` },
+  title: { default: `${name}, software engineer`, template: `%s | ${name}` },
   description,
   authors: [{ name }],
   icons: { icon: '/images/apex-dev-chevron.svg' },
-  openGraph: { title: `${name}, frontend engineer`, description, type: 'website', url: site.url },
-  twitter: { card: 'summary_large_image', title: `${name}, frontend engineer`, description, creator: '@Apexdev20' },
+  openGraph: { title: `${name}, software engineer`, description, type: 'website', url: site.url },
+  twitter: { card: 'summary_large_image', title: `${name}, software engineer`, description, creator: '@Apexdev20' },
 };
 
 export const viewport: Viewport = {
