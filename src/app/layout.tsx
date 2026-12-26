@@ -33,7 +33,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${name}, frontend engineer`, template: `%s | ${name}` },
+  title: { default: `${name}, software engineer`, template: `%s | ${name}` },
   description,
   authors: [{ name }],
   icons: { icon: '/images/apex-dev-chevron.svg' },
