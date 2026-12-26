@@ -4,7 +4,7 @@ import { experienceList, honorsList } from '@/data/portfolioData';
 const stack = [
   { group: 'Every day', items: 'Next.js, React, TypeScript, Tailwind CSS' },
   { group: 'Also', items: 'Vue.js, Three.js and WebGL, GLSL' },
-  { group: 'Backend', items: 'Node.js, Django REST, PostgreSQL with Prisma, Firebase' },
+  { group: 'Backend', items: 'Python, Django REST, Node.js, PostgreSQL with Prisma, Firebase' },
   { group: 'Shipping', items: 'Vercel, GitHub Actions, Docker' },
 ];
 
